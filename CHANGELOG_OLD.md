@@ -5,6 +5,7 @@
 
 ## 1.0.0 (2026-07-08)
 * (arteck) add notification
+* (arteck) BREAKING CHANGE - dp name is in new format
 
 ## 0.2.1 (2026-05-25)
 - (copilot) Adapter requires node.js >= 22 now
