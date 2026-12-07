@@ -369,6 +369,98 @@
         "def": true
       },
       "native": {}
+    },
+    {
+      "_id": "info.inclusion",
+      "type": "state",
+      "common": {
+        "name": "Inclusion: allow new devices to join (true opens it for 240 seconds, false closes it)",
+        "type": "boolean",
+        "role": "switch",
+        "read": true,
+        "write": true,
+        "def": false
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.inclusion_timeout",
+      "type": "state",
+      "common": {
+        "name": "Inclusion: seconds until it closes",
+        "type": "number",
+        "role": "value",
+        "unit": "s",
+        "read": true,
+        "write": false,
+        "def": 0
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.inclusion_deadline",
+      "type": "state",
+      "common": {
+        "name": "Inclusion: end of the inclusion this adapter opened (0 = none)",
+        "type": "number",
+        "role": "value.time",
+        "read": true,
+        "write": false,
+        "def": 0
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.inclusion_pin",
+      "type": "state",
+      "common": {
+        "name": "Inclusion: 5-digit S2 PIN (DSK) of the joining device, when asked for",
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": true,
+        "def": ""
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.inclusion_message",
+      "type": "state",
+      "common": {
+        "name": "Inclusion: last message (opened, closed, security, PIN, device joined, interview)",
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": false,
+        "def": ""
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.inclusion_status",
+      "type": "state",
+      "common": {
+        "name": "Inclusion status reported by Z-Wave JS (started, stopped, failed, aborted)",
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": false,
+        "def": ""
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.exclusion_status",
+      "type": "state",
+      "common": {
+        "name": "Exclusion status reported by Z-Wave JS (started, stopped, failed)",
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": false,
+        "def": ""
+      },
+      "native": {}
     }
   ]
 }
