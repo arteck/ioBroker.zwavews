@@ -41,6 +41,9 @@ Activate WS Server Settings in `zwave-js-ui` we use the Home Assistant Settings 
 <img width="1887" height="479" alt="grafik" src="https://github.com/user-attachments/assets/6ed8cf36-2d91-435f-91d7-86e430bb0c6c" />
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (DutchmanNL) fix: a reconnect to Z-Wave JS no longer fakes key presses or scene events: stateless values (metadata `stateful: false`: Central Scene keys, Scene Activation, the Basic and Multilevel Switch event) are created but no longer written with their fallback (0 = KeyPressed, scene 1); only a value notification writes them
+
 ### 1.2.0 (2026-11-15)
 * (arteck) fix https://github.com/arteck/ioBroker.zwavews/issues/123
 * (arteck) fix eventData
