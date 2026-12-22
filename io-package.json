@@ -437,6 +437,38 @@
       "native": {}
     },
     {
+      "_id": "info.inclusion_security",
+      "type": "state",
+      "common": {
+        "name": "Inclusion: security for the next inclusion (goes back to default when the inclusion closes)",
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": true,
+        "def": "default",
+        "states": {
+          "default": "Best available (S2, S0 only if the device needs it)",
+          "s2": "S2, otherwise unencrypted",
+          "s0": "S0, also for a device with S2",
+          "insecure": "Unencrypted"
+        }
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.inclusion_state",
+      "type": "state",
+      "common": {
+        "name": "Inclusion: state and devices as JSON with fixed values (see README)",
+        "type": "string",
+        "role": "json",
+        "read": true,
+        "write": false,
+        "def": "{\"v\":1,\"step\":\"idle\",\"security\":\"default\",\"endsAt\":0,\"dsk\":\"\",\"end\":\"none\",\"endReason\":\"\",\"devices\":[]}"
+      },
+      "native": {}
+    },
+    {
       "_id": "info.inclusion_status",
       "type": "state",
       "common": {

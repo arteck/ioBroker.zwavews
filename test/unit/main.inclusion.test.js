@@ -252,6 +252,81 @@ describe('main.js inclusion wiring', () => {
             assert.deepStrictEqual(messages(adapter), ['Inclusion state unknown: adapter restarted']);
             assert.ok(adapter.subscribed.includes('info.inclusion'));
             assert.ok(adapter.subscribed.includes('info.inclusion_pin'));
+            assert.ok(adapter.subscribed.includes('info.inclusion_security'));
+        });
+
+        it('onReady reads the last info.inclusion_state back and closes it', async () => {
+            stubModule(corePath, { Adapter: FakeAdapter });
+            delete require.cache[mainPath];
+            const adapter = require(mainPath)({});
+            current = adapter;
+            const last = { v: 1, step: 'open', security: 's2', endsAt: 5, dsk: '', end: 'none', endReason: '' };
+            const device = { node: 12, id: 'nodeID_012', step: 'reading' };
+            adapter.states['info.inclusion_state'] = { val: JSON.stringify({ ...last, devices: [device] }), ack: true };
+            adapter.states['info.inclusion_security'] = { val: 's2', ack: true };
+            await adapter.onReady();
+            const now = JSON.parse(adapter.states['info.inclusion_state'].val);
+            assert.deepStrictEqual([now.step, now.endsAt, now.end], ['idle', 0, 'disconnected']);
+            assert.deepStrictEqual(now.devices, [device]);
+            assert.deepStrictEqual(adapter.states['info.inclusion_security'], { val: 'default', ack: true });
+        });
+
+        it('info.inclusion_security write reaches the controller and sets the strategy', async () => {
+            const { adapter, ws } = await connectedAdapter();
+            adapter.states['info.inclusion_security'] = { val: 's0', ack: false };
+            await adapter.onStateChange('zwavews.0.info.inclusion_security', { val: 's0', ack: false });
+            assert.deepStrictEqual(adapter.states['info.inclusion_security'], { val: 's0', ack: true });
+            await adapter.onStateChange('zwavews.0.info.inclusion', { val: true, ack: false });
+            assert.deepStrictEqual(ws.sent[0].options, { strategy: 3 });
+            await adapter.onStateChange('zwavews.0.info.inclusion_security', { val: 'x', ack: false });
+            assert.deepStrictEqual(adapter.states['info.inclusion_security'], { val: 's0', ack: true });
+        });
+
+        it('a device is ready in info.inclusion_state only after its objects are created ("ready" and start state)', async () => {
+            for (const from of ['ready event', 'start state']) {
+                const { adapter } = await connectedAdapter();
+                const step = () => JSON.parse(adapter.states['info.inclusion_state'].val).devices[0].step;
+                await sendEvent(adapter, { source: 'controller', event: 'inclusion state changed', state: 1 });
+                await sendEvent(adapter, { source: 'controller', event: 'node found', node: { nodeId: 12 } });
+                assert.strictEqual(step(), 'found');
+                await sendEvent(adapter, { source: 'controller', event: 'inclusion state changed', state: 0 });
+                await sendEvent(adapter, { source: 'controller', event: 'node added', node: { nodeId: 12 }, result: {} });
+                /** @type {string[]} */
+                const seen = [];
+                adapter.helper.createNode = async (/** @type {string} */ id) => {
+                    seen.push(`${id} ${step()}`);
+                };
+                const nodeState = { nodeId: 12, ready: true, highestSecurityClass: 1, values: [] };
+                if (from === 'ready event') {
+                    await sendEvent(adapter, { source: 'node', event: 'ready', nodeId: 12, nodeState });
+                } else {
+                    // wie nach einem Verbindungsabbruch: der nächste Startzustand wird wieder ausgewertet
+                    adapter.allNodesCreated = false;
+                    await adapter.messageParse(
+                        JSON.stringify({
+                            type: 'result',
+                            success: true,
+                            result: { state: { controller: { inclusionState: 0 }, nodes: [{ ...nodeState, ready: false }] } },
+                        }),
+                    );
+                    assert.strictEqual(step(), 'secured', 'in the start state, but not ready yet');
+                    adapter.allNodesCreated = false;
+                    await adapter.messageParse(
+                        JSON.stringify({
+                            type: 'result',
+                            success: true,
+                            result: { state: { controller: { inclusionState: 0 }, nodes: [nodeState] } },
+                        }),
+                    );
+                }
+                assert.match(seen[seen.length - 1], /12 secured$/, from);
+                assert.strictEqual(step(), 'ready', from);
+                assert.deepStrictEqual(
+                    adapter.logs.warn.filter((/** @type {string} */ w) => w.startsWith('New type event')),
+                    [],
+                );
+                assert.deepStrictEqual(adapter.logs.error, []);
+            }
         });
 
         it('the start_listening result passes the start state to the controller', async () => {
@@ -384,6 +459,8 @@ describe('main.js inclusion wiring', () => {
             assert.ok(ws.closed, 'stop is sent before the connection closes');
             assert.deepStrictEqual(adapter.states['info.inclusion'], { val: false, ack: true });
             assert.deepStrictEqual(messages(adapter).slice(-1), ['Inclusion state unknown: adapter stopped']);
+            const status = JSON.parse(adapter.states['info.inclusion_state'].val);
+            assert.deepStrictEqual([status.step, status.endsAt, status.end], ['idle', 0, 'disconnected']);
             assert.strictEqual(adapter.inclusionController.unloaded, true);
         });
     });

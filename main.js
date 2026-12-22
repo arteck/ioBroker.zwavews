@@ -57,10 +57,12 @@ class zwavews extends core.Adapter {
         this.inclusionController = new InclusionController(this);
         // Frist eines im letzten Lauf selbst geöffneten Anlernens: ist es noch offen, wird es beendet
         await this.inclusionController.restoreDeadline();
+        await this.inclusionController.status.restore();
         // Ein beim letzten Lauf offenes Anlernen gilt bis zum Startzustand von Z-Wave JS als geschlossen
         await this.closeInclusion('adapter restarted');
         this.subscribeStates('info.inclusion');
         this.subscribeStates('info.inclusion_pin');
+        this.subscribeStates('info.inclusion_security');
 
         if (this.config.wsOnStart) {
             this.setStateChanged('info.sendMessageAllowed', true, true);
@@ -296,6 +298,9 @@ class zwavews extends core.Adapter {
                                 this.nodeCache[nodeId] = {nodeData};
                             }
                             await this.helper.createNode(nodeId, nodeData);
+                            if (nodeData.ready === true) {
+                                await this.inclusionNodeReady(nodeData);
+                            }
                         }
 
                         this.allNodesCreated = true;
@@ -402,6 +407,7 @@ class zwavews extends core.Adapter {
                             case 'dead': {
                                 if (eventTyp.event === 'ready' && eventTyp.nodeState && nodeId) {
                                     await this.helper.createNode(nodeId, eventTyp.nodeState);
+                                    await this.inclusionNodeReady({...eventTyp.nodeState, nodeId});
                                     break;
                                 }
 
@@ -778,6 +784,23 @@ class zwavews extends core.Adapter {
         }
     }
 
+    /**
+     * Ein Knoten ist ausgelesen und seine Objekte sind angelegt. Nur aus messageParse aufrufen
+     * (hält den Mutex schon). Fehler werden nur geloggt.
+     *
+     * @param {object} node Der Knoten (NodeState von Z-Wave JS)
+     */
+    async inclusionNodeReady(node) {
+        if (!this.inclusionController) {
+            return;
+        }
+        try {
+            await this.inclusionController.status.onNodeReady(node);
+        } catch (e) {
+            this.log.error(`inclusion ready error: ${e && e.message ? e.message : String(e)}`);
+        }
+    }
+
     async onUnload(callback) {
         try {
             if (this.inclusionController) {
@@ -829,6 +852,10 @@ class zwavews extends core.Adapter {
             }
             if (id === `${this.namespace}.info.inclusion_pin`) {
                 await this.inclusionWrite(() => inclusion.onPinWrite(state.val));
+                return;
+            }
+            if (id === `${this.namespace}.info.inclusion_security`) {
+                await this.inclusionWrite(() => inclusion.onSecurityWrite(state.val));
                 return;
             }
         }

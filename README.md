@@ -40,7 +40,47 @@ Activate WS Server Settings in `zwave-js-ui` we use the Home Assistant Settings 
 
 <img width="1887" height="479" alt="grafik" src="https://github.com/user-attachments/assets/6ed8cf36-2d91-435f-91d7-86e430bb0c6c" />
 
+## Inclusion of new devices
+
+1. Choose the security in `info.inclusion_security` (optional). The choice applies to one inclusion and then goes back to `default`. An unknown value, or a change while an inclusion is open, is not accepted: the previous choice is written back.
+
+| Value | Strategy |
+| --- | --- |
+| `default` | S2 if the device supports it, S0 only for devices that need it (e.g. door locks), otherwise unencrypted |
+| `s2` | S2 if the device supports it, otherwise unencrypted (a device without S2 is not included with S0) |
+| `s0` | S0 if the device supports it, also for a device with S2, otherwise unencrypted |
+| `insecure` | unencrypted |
+
+2. Set `info.inclusion` to `true` and put the device into inclusion mode.
+3. If the device asks for its PIN, write the first 5 digits of its DSK to `info.inclusion_pin`.
+
+`info.inclusion_message` tells what happens in plain text. `info.inclusion_state` has the same as JSON with fixed values for scripts and user interfaces:
+
+| Field | Values |
+| --- | --- |
+| `v` | version of this format: 1 |
+| `step` | `idle`, `open` (devices can join), `securing` (a device was found, keys are exchanged), `pin` (Z-Wave JS waits for the PIN). The next inclusion can start at `idle`, also while a device is still being interviewed |
+| `security` | choice of the current or last inclusion |
+| `endsAt` | end of the open inclusion (ms), 0 = no countdown (`open` with 0: opened outside this adapter, or left open by a lost connection and being closed) |
+| `dsk` | at `pin`: the DSK without its first 5 digits |
+| `end` | how the last start or inclusion ended: `none` (still running, or a device was found), `stopped`, `timeout`, `aborted`, `failed`, `refused`, `disconnected` |
+| `endReason` | with `refused`: `busy`, `sending_off` (`info.sendMessageAllowed`), `not_connected`, `error` |
+| `devices` | the last 10 devices, newest first |
+
+| Field of a device | Values |
+| --- | --- |
+| `node`, `id` | node number and object id, e.g. 12 and `nodeID_012` |
+| `step` | `found`, `secured` (joined), `reading` (interview), `ready` (interview done, objects created), `failed`. If the last interview attempt fails while the adapter is not connected, the device stays at `reading` until Z-Wave JS interviews it again |
+| `chosen` | the choice it was included with (`default` if it is not known, e.g. included by another controller) |
+| `security` | `s2_access`, `s2_auth`, `s2_unauth`, `s0`, `none`, empty = not known yet |
+| `securityError` | empty, or why the key exchange failed: `cancelled`, `no_keys`, `no_callbacks`, `timeout`, `wrong_parameters`, `device_cancelled`, `wrong_pin`, `wrong_level`, `s0_downgrade`, `unknown` |
+| `error` | at `failed`: `not_secured` (Z-Wave JS does not interview a device after a failed S2 key exchange: exclude it and include it again), `not_reachable`, `attempts` (all interview attempts failed), `disconnected` |
+| `foundAt`, `joinedAt`, `doneAt` | time in ms, 0 = not yet |
+
 ## Changelog
+### **WORK IN PROGRESS**
+* (DutchmanNL) add a security choice for the next inclusion (`info.inclusion_security`: default, S2, S0, unencrypted) and the state of the inclusion and its devices as JSON with fixed values (`info.inclusion_state`)
+
 ### 1.2.1 (2026-12-23)
 * (DutchmanNL) add inclusion of new devices: switch `info.inclusion` (open for 240 seconds, then closes itself; a refused stop is repeated; one the adapter opened is closed at once if it is still open after a lost connection or an adapter restart, end time in `info.inclusion_deadline`), countdown `info.inclusion_timeout`, messages `info.inclusion_message` (opened, closed, security classes, PIN, device joined, interview), S2 PIN via `info.inclusion_pin` (cleared at adapter start); security classes and PIN are answered only for an inclusion the adapter opened
 * (DutchmanNL) fix "node added", "grant security classes" and "validate dsk and enter pin" events (read the fields Z-Wave JS sends); create `info.inclusion_status` and `info.exclusion_status`
