@@ -1,6 +1,6 @@
 {
   "name": "iobroker.zwavews",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "zwavews adapter for ioBroker",
   "author": {
     "name": "Arthur Rupp",
@@ -54,7 +54,7 @@
     "main.js"
   ],
   "scripts": {
-    "test:js": "mocha --config test/mocharc.custom.json \"{!(node_modules|test)/**/*.test.js,*.test.js,test/**/test!(PackageFiles|Startup).js}\"",
+    "test:js": "mocha --config test/mocharc.custom.json \"test/unit/**/*.test.js\"",
     "test:package": "mocha test/package --exit",
     "test:integration": "mocha test/integration --exit",
     "test": "npm run test:js && npm run test:package",

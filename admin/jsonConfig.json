@@ -69,12 +69,12 @@
         },
         "connectionHeader": {
           "type": "header",
-          "text": "Select and configure your zwavews connection",
+          "text": "Select and configure your zwaveWS connection",
           "size": 2,
           "newLine": true
         },
         "connectionType": {
-          "label": "Select connection to zwavews",
+          "label": "Select connection to zwaveWS",
           "xs": 12,
           "sm": 12,
           "md": 6,
@@ -178,7 +178,7 @@
         },
         "webUIHeader": {
           "type": "header",
-          "text": "Configure your zwavews WebUi connection",
+          "text": "Configure your zwaveWS WebUi connection",
           "size": 2,
           "newLine": true
         },

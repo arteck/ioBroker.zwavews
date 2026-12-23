@@ -1,0 +1,4723 @@
+{
+  "zwavews.0.nodeID_003": {
+    "type": "device",
+    "common": {
+      "name": "rollo.kueche",
+      "statusStates": {
+        "onlineId": "zwavews.0.nodeID_003.ready"
+      }
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172418,
+    "_id": "zwavews.0.nodeID_003",
+    "acl": {
+      "object": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    }
+  },
+  "zwavews.0.nodeID_003.Binary_Switch": {
+    "type": "channel",
+    "common": {
+      "name": "Binary Switch"
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173714,
+    "_id": "zwavews.0.nodeID_003.Binary_Switch",
+    "acl": {
+      "object": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    }
+  },
+  "zwavews.0.nodeID_003.Binary_Switch.currentValue": {
+    "type": "state",
+    "common": {
+      "id": "currentValue",
+      "name": "currentValue",
+      "write": false,
+      "read": true,
+      "desc": "Current value",
+      "type": "boolean",
+      "def": false,
+      "unit": "",
+      "role": "switch"
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 37,
+        "endpoint": 0,
+        "property": "currentValue"
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173719,
+    "_id": "zwavews.0.nodeID_003.Binary_Switch.currentValue",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": false,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Binary_Switch.targetValue": {
+    "type": "state",
+    "common": {
+      "id": "targetValue",
+      "name": "targetValue",
+      "write": true,
+      "read": true,
+      "desc": "Target value",
+      "type": "boolean",
+      "def": false,
+      "unit": "",
+      "role": "switch"
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 37,
+        "endpoint": 0,
+        "property": "targetValue"
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173733,
+    "_id": "zwavews.0.nodeID_003.Binary_Switch.targetValue",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": false,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Configuration": {
+    "type": "channel",
+    "common": {
+      "name": "Configuration"
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173883,
+    "_id": "zwavews.0.nodeID_003.Configuration",
+    "acl": {
+      "object": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    }
+  },
+  "zwavews.0.nodeID_003.Configuration.Delay_Time_After_S2": {
+    "type": "state",
+    "common": {
+      "id": "Delay Time After S2",
+      "name": "Delay Time After S2",
+      "write": true,
+      "read": true,
+      "desc": "Delay Time After S2",
+      "type": "number",
+      "min": 0,
+      "max": 255,
+      "def": 0,
+      "unit": "",
+      "role": "state"
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 112,
+        "endpoint": 0,
+        "property": 17
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173941,
+    "_id": "zwavews.0.nodeID_003.Configuration.Delay_Time_After_S2",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 0,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Configuration.Energy_Reports": {
+    "type": "state",
+    "common": {
+      "id": "Energy Reports",
+      "name": "Energy Reports",
+      "write": true,
+      "read": true,
+      "desc": "Energy Reports",
+      "type": "number",
+      "min": 0,
+      "max": 254,
+      "def": 0,
+      "unit": "",
+      "role": "state"
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 112,
+        "endpoint": 0,
+        "property": 43
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101174094,
+    "_id": "zwavews.0.nodeID_003.Configuration.Energy_Reports",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 254,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Configuration.Forced_Roller_Shutter_Calibration": {
+    "type": "state",
+    "common": {
+      "id": "Forced Roller Shutter Calibration",
+      "name": "Forced Roller Shutter Calibration",
+      "write": true,
+      "read": true,
+      "desc": "Forced Roller Shutter Calibration",
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "def": 0,
+      "unit": "",
+      "role": "state",
+      "states": {
+        "0": "Deactivated",
+        "1": "Start calibration process"
+      }
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 112,
+        "endpoint": 0,
+        "property": 29
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173992,
+    "_id": "zwavews.0.nodeID_003.Configuration.Forced_Roller_Shutter_Calibration",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 0,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Configuration.Lamellas_Positioning_Mode": {
+    "type": "state",
+    "common": {
+      "id": "Lamellas Positioning Mode",
+      "name": "Lamellas Positioning Mode",
+      "write": true,
+      "read": true,
+      "desc": "Lamellas Positioning Mode",
+      "type": "number",
+      "min": 0,
+      "max": 2,
+      "def": 0,
+      "unit": "",
+      "role": "state",
+      "states": {
+        "0": "Only in case of the main controller operation",
+        "1": "Default - Controller+switchlimit",
+        "2": "Like 1 + stop control frame"
+      }
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 112,
+        "endpoint": 0,
+        "property": 13
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173911,
+    "_id": "zwavews.0.nodeID_003.Configuration.Lamellas_Positioning_Mode",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 1,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Configuration.Managing_Lamellas_in_Response_to_Alarm": {
+    "type": "state",
+    "common": {
+      "id": "Managing Lamellas in Response to Alarm",
+      "name": "Managing Lamellas in Response to Alarm",
+      "write": true,
+      "read": true,
+      "desc": "Managing Lamellas in Response to Alarm",
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "def": 0,
+      "unit": "",
+      "role": "state",
+      "states": {
+        "0": "Do not change lamellas position",
+        "1": "Set lamellas to their extreme position"
+      }
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 112,
+        "endpoint": 0,
+        "property": 35
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101174056,
+    "_id": "zwavews.0.nodeID_003.Configuration.Managing_Lamellas_in_Response_to_Alarm",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 0,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Configuration.Managing_Slats_in_Response_to_Alarm": {
+    "type": "state",
+    "common": {
+      "id": "Managing Slats in Response to Alarm",
+      "name": "Managing Slats in Response to Alarm",
+      "write": true,
+      "read": true,
+      "desc": "Managing Slats in Response to Alarm",
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "def": 0,
+      "unit": "",
+      "role": "state",
+      "states": {
+        "0": "Do not change slats position",
+        "1": "Set slats to their extreme position"
+      }
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 112,
+        "endpoint": 0,
+        "property": 35
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784706044471,
+    "_id": "zwavews.0.nodeID_003.Configuration.Managing_Slats_in_Response_to_Alarm",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 0,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Configuration.Motor_Operation_Detection": {
+    "type": "state",
+    "common": {
+      "id": "Motor Operation Detection",
+      "name": "Motor Operation Detection",
+      "write": true,
+      "read": true,
+      "desc": "Motor Operation Detection",
+      "type": "number",
+      "min": 0,
+      "max": 255,
+      "def": 0,
+      "unit": "",
+      "role": "state"
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 112,
+        "endpoint": 0,
+        "property": 18
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173960,
+    "_id": "zwavews.0.nodeID_003.Configuration.Motor_Operation_Detection",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 30,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Configuration.Motor_Operation_Time": {
+    "type": "state",
+    "common": {
+      "id": "Motor Operation Time",
+      "name": "Motor Operation Time",
+      "write": true,
+      "read": true,
+      "desc": "Motor Operation Time",
+      "type": "number",
+      "min": 0,
+      "max": 65535,
+      "def": 0,
+      "unit": "",
+      "role": "state"
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 112,
+        "endpoint": 0,
+        "property": 22
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173980,
+    "_id": "zwavews.0.nodeID_003.Configuration.Motor_Operation_Time",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 0,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Configuration.Periodic_Power_or_Energy_Reports": {
+    "type": "state",
+    "common": {
+      "id": "Periodic Power or Energy Reports",
+      "name": "Periodic Power or Energy Reports",
+      "write": true,
+      "read": true,
+      "desc": "Periodic Power or Energy Reports",
+      "type": "number",
+      "min": 0,
+      "max": 65534,
+      "def": 0,
+      "unit": "",
+      "role": "state"
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 112,
+        "endpoint": 0,
+        "property": 42
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101174081,
+    "_id": "zwavews.0.nodeID_003.Configuration.Periodic_Power_or_Energy_Reports",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 0,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Configuration.Power_Reports": {
+    "type": "state",
+    "common": {
+      "id": "Power Reports",
+      "name": "Power Reports",
+      "write": true,
+      "read": true,
+      "desc": "Power Reports",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "def": 0,
+      "unit": "",
+      "role": "state"
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 112,
+        "endpoint": 0,
+        "property": 40
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101174068,
+    "_id": "zwavews.0.nodeID_003.Configuration.Power_Reports",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 0,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Configuration.Reports_Type": {
+    "type": "state",
+    "common": {
+      "id": "Reports Type",
+      "name": "Reports Type",
+      "write": true,
+      "read": true,
+      "desc": "Reports Type",
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "def": 0,
+      "unit": "",
+      "role": "state",
+      "states": {
+        "0": "Blind position using Z-Wave command",
+        "1": "Blind position via Fibaro command"
+      }
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 112,
+        "endpoint": 0,
+        "property": 3
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173887,
+    "_id": "zwavews.0.nodeID_003.Configuration.Reports_Type",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 0,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Configuration.Response_to_General_Alarm": {
+    "type": "state",
+    "common": {
+      "id": "Response to General Alarm",
+      "name": "Response to General Alarm",
+      "write": true,
+      "read": true,
+      "desc": "Response to General Alarm",
+      "type": "number",
+      "min": 0,
+      "max": 2,
+      "def": 0,
+      "unit": "",
+      "role": "state",
+      "states": {
+        "0": "No response to alarm frames",
+        "1": "Open blind",
+        "2": "Close blind"
+      }
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 112,
+        "endpoint": 0,
+        "property": 30
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101174006,
+    "_id": "zwavews.0.nodeID_003.Configuration.Response_to_General_Alarm",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 0,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Configuration.Response_to_Smoke_CO_CO2_Alarm": {
+    "type": "state",
+    "common": {
+      "id": "Response to Smoke, CO, CO2 Alarm",
+      "name": "Response to Smoke, CO, CO2 Alarm",
+      "write": true,
+      "read": true,
+      "desc": "Response to Smoke, CO, CO2 Alarm",
+      "type": "number",
+      "min": 0,
+      "max": 2,
+      "def": 0,
+      "unit": "",
+      "role": "state",
+      "states": {
+        "0": "No response to alarm frames",
+        "1": "Open blind",
+        "2": "Close blind"
+      }
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 112,
+        "endpoint": 0,
+        "property": 32
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101174030,
+    "_id": "zwavews.0.nodeID_003.Configuration.Response_to_Smoke_CO_CO2_Alarm",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 1,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Configuration.Response_to_Temperature_Alarm": {
+    "type": "state",
+    "common": {
+      "id": "Response to Temperature Alarm",
+      "name": "Response to Temperature Alarm",
+      "write": true,
+      "read": true,
+      "desc": "Response to Temperature Alarm",
+      "type": "number",
+      "min": 0,
+      "max": 2,
+      "def": 0,
+      "unit": "",
+      "role": "state",
+      "states": {
+        "0": "No response to alarm frames",
+        "1": "Open blind",
+        "2": "Close blind"
+      }
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 112,
+        "endpoint": 0,
+        "property": 33
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101174045,
+    "_id": "zwavews.0.nodeID_003.Configuration.Response_to_Temperature_Alarm",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 0,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Configuration.Response_to_Water_Flood_Alarm": {
+    "type": "state",
+    "common": {
+      "id": "Response to Water Flood Alarm",
+      "name": "Response to Water Flood Alarm",
+      "write": true,
+      "read": true,
+      "desc": "Response to Water Flood Alarm",
+      "type": "number",
+      "min": 0,
+      "max": 2,
+      "def": 0,
+      "unit": "",
+      "role": "state",
+      "states": {
+        "0": "No response to alarm frames",
+        "1": "Open blind",
+        "2": "Close blind"
+      }
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 112,
+        "endpoint": 0,
+        "property": 31
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101174018,
+    "_id": "zwavews.0.nodeID_003.Configuration.Response_to_Water_Flood_Alarm",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 0,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Configuration.Roller_Shutter_Operating_Modes": {
+    "type": "state",
+    "common": {
+      "id": "Roller Shutter Operating Modes",
+      "name": "Roller Shutter Operating Modes",
+      "write": true,
+      "read": true,
+      "desc": "Roller Shutter Operating Modes",
+      "type": "number",
+      "min": 0,
+      "max": 4,
+      "def": 0,
+      "unit": "",
+      "role": "state",
+      "states": {
+        "0": "Roller blind mode, without positioning",
+        "1": "Roller blind mode, with positioning",
+        "2": "Venetian blind mode, with positioning",
+        "3": "Gate mode, without positioning",
+        "4": "Gate mode, with positioning"
+      }
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 112,
+        "endpoint": 0,
+        "property": 10
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101174146,
+    "_id": "zwavews.0.nodeID_003.Configuration.Roller_Shutter_Operating_Modes",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 1,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Configuration.ScenesAssociations_Activation": {
+    "type": "state",
+    "common": {
+      "id": "Scenes/Associations Activation",
+      "name": "Scenes/Associations Activation",
+      "write": true,
+      "read": true,
+      "desc": "Scenes/Associations Activation",
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "def": 0,
+      "unit": "",
+      "role": "state",
+      "states": {
+        "0": "Associations active",
+        "1": "Scenes active"
+      }
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 112,
+        "endpoint": 0,
+        "property": 50
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784706044487,
+    "_id": "zwavews.0.nodeID_003.Configuration.ScenesAssociations_Activation",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 0,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Configuration.Scenes_Associations_Activation": {
+    "type": "state",
+    "common": {
+      "id": "Scenes/ Associations Activation",
+      "name": "Scenes/ Associations Activation",
+      "write": true,
+      "read": true,
+      "desc": "Scenes/ Associations Activation",
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "def": 0,
+      "unit": "",
+      "role": "state",
+      "states": {
+        "0": "Associations active",
+        "1": "Scenes active"
+      }
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 112,
+        "endpoint": 0,
+        "property": 50
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101174131,
+    "_id": "zwavews.0.nodeID_003.Configuration.Scenes_Associations_Activation",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 0,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Configuration.SelfMeasurement": {
+    "type": "state",
+    "common": {
+      "id": "Self-Measurement",
+      "name": "Self-Measurement",
+      "write": true,
+      "read": true,
+      "desc": "Self-Measurement",
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "def": 0,
+      "unit": "",
+      "role": "state",
+      "states": {
+        "0": "Disabled",
+        "1": "Activated"
+      }
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 112,
+        "endpoint": 0,
+        "property": 44
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101174113,
+    "_id": "zwavews.0.nodeID_003.Configuration.SelfMeasurement",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 1,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Configuration.Slats_Positioning_Mode": {
+    "type": "state",
+    "common": {
+      "id": "Slats Positioning Mode",
+      "name": "Slats Positioning Mode",
+      "write": true,
+      "read": true,
+      "desc": "Slats Positioning Mode",
+      "type": "number",
+      "min": 0,
+      "max": 2,
+      "def": 0,
+      "unit": "",
+      "role": "state",
+      "states": {
+        "0": "Main controller operation only",
+        "1": "Controller, momentary switch, or limit switch",
+        "2": "Controller, momentary switch, limit switch, or stop frame"
+      }
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 112,
+        "endpoint": 0,
+        "property": 13
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784706044425,
+    "_id": "zwavews.0.nodeID_003.Configuration.Slats_Positioning_Mode",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 1,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Configuration.Switch_Type": {
+    "type": "state",
+    "common": {
+      "id": "Switch Type",
+      "name": "Switch Type",
+      "write": true,
+      "read": true,
+      "desc": "Switch Type",
+      "type": "number",
+      "min": 0,
+      "max": 2,
+      "def": 0,
+      "unit": "",
+      "role": "state",
+      "states": {
+        "0": "Momentary switches",
+        "1": "Toggle switches",
+        "2": "Single, momentary switch"
+      }
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 112,
+        "endpoint": 0,
+        "property": 14
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173929,
+    "_id": "zwavews.0.nodeID_003.Configuration.Switch_Type",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 0,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Configuration.Turning_TimeDelay_Time": {
+    "type": "state",
+    "common": {
+      "id": "Turning Time/Delay Time",
+      "name": "Turning Time/Delay Time",
+      "write": true,
+      "read": true,
+      "desc": "Turning Time/Delay Time",
+      "type": "number",
+      "min": 0,
+      "max": 65535,
+      "def": 0,
+      "unit": "0.01 seconds",
+      "role": "state"
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 112,
+        "endpoint": 0,
+        "property": 12
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784706044409,
+    "_id": "zwavews.0.nodeID_003.Configuration.Turning_TimeDelay_Time",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 0,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Configuration.Turning_Time_Delay_Time": {
+    "type": "state",
+    "common": {
+      "id": "Turning Time/ Delay Time",
+      "name": "Turning Time/ Delay Time",
+      "write": true,
+      "read": true,
+      "desc": "Turning Time/ Delay Time",
+      "type": "number",
+      "min": 0,
+      "max": 65535,
+      "def": 0,
+      "unit": "",
+      "role": "state"
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 112,
+        "endpoint": 0,
+        "property": 12
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173899,
+    "_id": "zwavews.0.nodeID_003.Configuration.Turning_Time_Delay_Time",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 0,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Manufacturer_Proprietary": {
+    "type": "channel",
+    "common": {
+      "name": "Manufacturer Proprietary"
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101174314,
+    "_id": "zwavews.0.nodeID_003.Manufacturer_Proprietary",
+    "acl": {
+      "object": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    }
+  },
+  "zwavews.0.nodeID_003.Manufacturer_Proprietary.fibaro": {
+    "type": "state",
+    "common": {
+      "id": "fibaro",
+      "name": "fibaro",
+      "write": true,
+      "read": true,
+      "desc": "Venetian blinds position",
+      "type": "number",
+      "min": 0,
+      "max": 99,
+      "def": 0,
+      "unit": "",
+      "role": "state"
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 145,
+        "endpoint": 0,
+        "property": "fibaro",
+        "propertyKey": "venetianBlindsPosition"
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101174318,
+    "_id": "zwavews.0.nodeID_003.Manufacturer_Proprietary.fibaro",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 98,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Manufacturer_Proprietary.fibaro.venetianblindsposition": {
+    "type": "state",
+    "common": {
+      "id": "fibaro",
+      "name": "fibaro",
+      "write": true,
+      "read": true,
+      "desc": "Venetian blinds position",
+      "type": "number",
+      "min": 0,
+      "max": 99,
+      "def": 0,
+      "unit": "",
+      "role": "state"
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 145,
+        "endpoint": 0,
+        "property": "fibaro",
+        "propertyKey": "venetianBlindsPosition"
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1787140214620,
+    "_id": "zwavews.0.nodeID_003.Manufacturer_Proprietary.fibaro.venetianblindsposition",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 98,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Manufacturer_Specific": {
+    "type": "channel",
+    "common": {
+      "name": "Manufacturer Specific"
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101174172,
+    "_id": "zwavews.0.nodeID_003.Manufacturer_Specific",
+    "acl": {
+      "object": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    }
+  },
+  "zwavews.0.nodeID_003.Manufacturer_Specific.manufacturerId": {
+    "type": "state",
+    "common": {
+      "id": "manufacturerId",
+      "name": "manufacturerId",
+      "write": false,
+      "read": true,
+      "desc": "Manufacturer ID",
+      "type": "number",
+      "min": 0,
+      "max": 65535,
+      "def": 0,
+      "unit": "",
+      "role": "state"
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 114,
+        "endpoint": 0,
+        "property": "manufacturerId"
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101174210,
+    "_id": "zwavews.0.nodeID_003.Manufacturer_Specific.manufacturerId",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 271,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Manufacturer_Specific.productId": {
+    "type": "state",
+    "common": {
+      "id": "productId",
+      "name": "productId",
+      "write": false,
+      "read": true,
+      "desc": "Product ID",
+      "type": "number",
+      "min": 0,
+      "max": 65535,
+      "def": 0,
+      "unit": "",
+      "role": "state"
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 114,
+        "endpoint": 0,
+        "property": "productId"
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101174176,
+    "_id": "zwavews.0.nodeID_003.Manufacturer_Specific.productId",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 4096,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Manufacturer_Specific.productType": {
+    "type": "state",
+    "common": {
+      "id": "productType",
+      "name": "productType",
+      "write": false,
+      "read": true,
+      "desc": "Product type",
+      "type": "number",
+      "min": 0,
+      "max": 65535,
+      "def": 0,
+      "unit": "",
+      "role": "state"
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 114,
+        "endpoint": 0,
+        "property": "productType"
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101174191,
+    "_id": "zwavews.0.nodeID_003.Manufacturer_Specific.productType",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 770,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Meter": {
+    "type": "channel",
+    "common": {
+      "name": "Meter"
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784799883923,
+    "_id": "zwavews.0.nodeID_003.Meter",
+    "acl": {
+      "object": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    }
+  },
+  "zwavews.0.nodeID_003.Meter.Electric_W_Consumed_50_66049": {
+    "type": "state",
+    "common": {
+      "id": "value",
+      "name": "value",
+      "write": false,
+      "read": true,
+      "desc": "Electric Consumption [W]",
+      "type": "number",
+      "unit": "W",
+      "role": "state"
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 50,
+        "endpoint": 0,
+        "property": "value",
+        "propertyKey": 66049
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784799883959,
+    "_id": "zwavews.0.nodeID_003.Meter.Electric_W_Consumed_50_66049",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 0.7,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Meter.Electric_kWh_Consumed_50_65537": {
+    "type": "state",
+    "common": {
+      "id": "value",
+      "name": "value",
+      "write": false,
+      "read": true,
+      "desc": "Electric Consumption [kWh]",
+      "type": "number",
+      "unit": "kWh",
+      "role": "state"
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 50,
+        "endpoint": 0,
+        "property": "value",
+        "propertyKey": 65537
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784799883948,
+    "_id": "zwavews.0.nodeID_003.Meter.Electric_kWh_Consumed_50_65537",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 4.57,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Meter.reset_50": {
+    "type": "state",
+    "common": {
+      "id": "reset",
+      "name": "reset",
+      "write": true,
+      "read": false,
+      "desc": "Reset accumulated values",
+      "type": "boolean",
+      "def": false,
+      "unit": "",
+      "role": "switch",
+      "states": {
+        "true": "Reset"
+      }
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 50,
+        "endpoint": 0,
+        "property": "reset"
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784799883965,
+    "_id": "zwavews.0.nodeID_003.Meter.reset_50",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": false,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Multilevel_Sensor": {
+    "type": "channel",
+    "common": {
+      "name": "Multilevel Sensor"
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173818,
+    "_id": "zwavews.0.nodeID_003.Multilevel_Sensor",
+    "acl": {
+      "object": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    }
+  },
+  "zwavews.0.nodeID_003.Multilevel_Sensor.Power": {
+    "type": "state",
+    "common": {
+      "id": "Power",
+      "name": "Power",
+      "write": false,
+      "read": true,
+      "desc": "Power",
+      "type": "number",
+      "unit": "W",
+      "role": "state"
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 49,
+        "endpoint": 0,
+        "property": "Power"
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173822,
+    "_id": "zwavews.0.nodeID_003.Multilevel_Sensor.Power",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 0.7,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Multilevel_Switch": {
+    "type": "channel",
+    "common": {
+      "name": "Multilevel Switch"
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173748,
+    "_id": "zwavews.0.nodeID_003.Multilevel_Switch",
+    "acl": {
+      "object": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    }
+  },
+  "zwavews.0.nodeID_003.Multilevel_Switch.Close": {
+    "type": "state",
+    "common": {
+      "id": "Close",
+      "name": "Close",
+      "write": true,
+      "read": false,
+      "desc": "Perform a level change (Close)",
+      "type": "boolean",
+      "def": false,
+      "unit": "",
+      "role": "switch",
+      "states": {
+        "true": "Start",
+        "false": "Stop"
+      }
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 38,
+        "endpoint": 0,
+        "property": "Close"
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173789,
+    "_id": "zwavews.0.nodeID_003.Multilevel_Switch.Close",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": false,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Multilevel_Switch.Open": {
+    "type": "state",
+    "common": {
+      "id": "Open",
+      "name": "Open",
+      "write": true,
+      "read": false,
+      "desc": "Perform a level change (Open)",
+      "type": "boolean",
+      "def": false,
+      "unit": "",
+      "role": "switch",
+      "states": {
+        "true": "Start",
+        "false": "Stop"
+      }
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 38,
+        "endpoint": 0,
+        "property": "Open"
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173779,
+    "_id": "zwavews.0.nodeID_003.Multilevel_Switch.Open",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": false,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Multilevel_Switch.currentValue": {
+    "type": "state",
+    "common": {
+      "id": "currentValue",
+      "name": "currentValue",
+      "write": false,
+      "read": true,
+      "desc": "Current value",
+      "type": "number",
+      "min": 0,
+      "max": 99,
+      "def": 0,
+      "unit": "",
+      "role": "state"
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 38,
+        "endpoint": 0,
+        "property": "currentValue"
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173751,
+    "_id": "zwavews.0.nodeID_003.Multilevel_Switch.currentValue",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 0,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Multilevel_Switch.duration": {
+    "type": "state",
+    "common": {
+      "id": "duration",
+      "name": "duration",
+      "write": false,
+      "read": true,
+      "desc": "Remaining duration",
+      "type": "mixed",
+      "unit": "",
+      "role": "state"
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 38,
+        "endpoint": 0,
+        "property": "duration"
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173799,
+    "_id": "zwavews.0.nodeID_003.Multilevel_Switch.duration",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 0,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Multilevel_Switch.restorePrevious": {
+    "type": "state",
+    "common": {
+      "id": "restorePrevious",
+      "name": "restorePrevious",
+      "write": true,
+      "read": false,
+      "desc": "Restore previous value",
+      "type": "boolean",
+      "def": false,
+      "unit": "",
+      "role": "switch",
+      "states": {
+        "true": "Restore"
+      }
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 38,
+        "endpoint": 0,
+        "property": "restorePrevious"
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173806,
+    "_id": "zwavews.0.nodeID_003.Multilevel_Switch.restorePrevious",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": false,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Multilevel_Switch.targetValue": {
+    "type": "state",
+    "common": {
+      "id": "targetValue",
+      "name": "targetValue",
+      "write": true,
+      "read": true,
+      "desc": "Target value",
+      "type": "number",
+      "min": 0,
+      "max": 99,
+      "def": 0,
+      "unit": "",
+      "role": "state"
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 38,
+        "endpoint": 0,
+        "property": "targetValue"
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173765,
+    "_id": "zwavews.0.nodeID_003.Multilevel_Switch.targetValue",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 0,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Protection": {
+    "type": "channel",
+    "common": {
+      "name": "Protection"
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101174225,
+    "_id": "zwavews.0.nodeID_003.Protection",
+    "acl": {
+      "object": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    }
+  },
+  "zwavews.0.nodeID_003.Protection.exclusiveControlNodeId": {
+    "type": "state",
+    "common": {
+      "id": "exclusiveControlNodeId",
+      "name": "exclusiveControlNodeId",
+      "write": true,
+      "read": true,
+      "desc": "Node ID with exclusive control",
+      "type": "number",
+      "min": 1,
+      "max": 232,
+      "def": 1,
+      "unit": "",
+      "role": "state"
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 117,
+        "endpoint": 0,
+        "property": "exclusiveControlNodeId"
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101174253,
+    "_id": "zwavews.0.nodeID_003.Protection.exclusiveControlNodeId",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 1,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Protection.local": {
+    "type": "state",
+    "common": {
+      "id": "local",
+      "name": "local",
+      "write": true,
+      "read": true,
+      "desc": "Local protection state",
+      "type": "number",
+      "unit": "",
+      "role": "state",
+      "states": {
+        "0": "Unprotected",
+        "2": "NoOperationPossible"
+      }
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 117,
+        "endpoint": 0,
+        "property": "local"
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101174242,
+    "_id": "zwavews.0.nodeID_003.Protection.local",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 0,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Protection.rf": {
+    "type": "state",
+    "common": {
+      "id": "rf",
+      "name": "rf",
+      "write": true,
+      "read": true,
+      "desc": "RF protection state",
+      "type": "number",
+      "unit": "",
+      "role": "state",
+      "states": {
+        "0": "Unprotected",
+        "1": "NoControl"
+      }
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 117,
+        "endpoint": 0,
+        "property": "rf"
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101174230,
+    "_id": "zwavews.0.nodeID_003.Protection.rf",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 0,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Protection.timeout": {
+    "type": "state",
+    "common": {
+      "id": "timeout",
+      "name": "timeout",
+      "write": true,
+      "read": true,
+      "desc": "RF protection timeout",
+      "type": "number",
+      "unit": "",
+      "role": "state"
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 117,
+        "endpoint": 0,
+        "property": "timeout"
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101174266,
+    "_id": "zwavews.0.nodeID_003.Protection.timeout",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 0,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Scene_Activation": {
+    "type": "channel",
+    "common": {
+      "name": "Scene Activation"
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1786303038123,
+    "_id": "zwavews.0.nodeID_003.Scene_Activation",
+    "acl": {
+      "object": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    }
+  },
+  "zwavews.0.nodeID_003.Scene_Activation.sceneId": {
+    "type": "state",
+    "common": {
+      "id": "sceneId",
+      "name": "sceneId",
+      "write": true,
+      "read": true,
+      "desc": "Scene ID",
+      "type": "number",
+      "min": 1,
+      "max": 255,
+      "def": 1,
+      "unit": "",
+      "role": "state"
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 43,
+        "endpoint": 0,
+        "property": "sceneId"
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1786303038127,
+    "_id": "zwavews.0.nodeID_003.Scene_Activation.sceneId",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 1,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Version": {
+    "type": "channel",
+    "common": {
+      "name": "Version"
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101174277,
+    "_id": "zwavews.0.nodeID_003.Version",
+    "acl": {
+      "object": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    }
+  },
+  "zwavews.0.nodeID_003.Version.firmwareVersions_value": {
+    "type": "state",
+    "common": {
+      "id": "firmwareVersions",
+      "name": "firmwareVersions",
+      "write": false,
+      "read": true,
+      "desc": "Z-Wave chip firmware versions",
+      "type": "mixed",
+      "unit": "",
+      "role": "text"
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 134,
+        "endpoint": 0,
+        "property": "firmwareVersions"
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101174281,
+    "_id": "zwavews.0.nodeID_003.Version.firmwareVersions_value",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": "[\"25.25\"]",
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Version.libraryType": {
+    "type": "state",
+    "common": {
+      "id": "libraryType",
+      "name": "libraryType",
+      "write": false,
+      "read": true,
+      "desc": "Library type",
+      "type": "number",
+      "unit": "",
+      "role": "state",
+      "states": {
+        "0": "Unknown",
+        "1": "Static Controller",
+        "2": "Controller",
+        "3": "Enhanced Slave",
+        "4": "Slave",
+        "5": "Installer",
+        "6": "Routing Slave",
+        "7": "Bridge Controller",
+        "8": "Device under Test",
+        "9": "N/A",
+        "10": "AV Remote",
+        "11": "AV Device"
+      }
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 134,
+        "endpoint": 0,
+        "property": "libraryType"
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101174303,
+    "_id": "zwavews.0.nodeID_003.Version.libraryType",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 3,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.Version.protocolVersion": {
+    "type": "state",
+    "common": {
+      "id": "protocolVersion",
+      "name": "protocolVersion",
+      "write": false,
+      "read": true,
+      "desc": "Z-Wave protocol version",
+      "type": "mixed",
+      "unit": "",
+      "role": "text"
+    },
+    "native": {
+      "valueId": {
+        "commandClass": 134,
+        "endpoint": 0,
+        "property": "protocolVersion"
+      }
+    },
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101174292,
+    "_id": "zwavews.0.nodeID_003.Version.protocolVersion",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": "3.52",
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info": {
+    "type": "channel",
+    "common": {
+      "name": "info"
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172429,
+    "_id": "zwavews.0.nodeID_003.info",
+    "acl": {
+      "object": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    }
+  },
+  "zwavews.0.nodeID_003.info.can_sleep": {
+    "type": "state",
+    "common": {
+      "id": "canSleep",
+      "name": "canSleep",
+      "role": "switch",
+      "type": "boolean",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173690,
+    "_id": "zwavews.0.nodeID_003.info.can_sleep",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": false,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_class": {
+    "type": "channel",
+    "common": {
+      "name": "device_class"
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173057,
+    "_id": "zwavews.0.nodeID_003.info.device_class",
+    "acl": {
+      "object": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    }
+  },
+  "zwavews.0.nodeID_003.info.device_class.basic": {
+    "type": "channel",
+    "common": {
+      "name": "basic"
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173062,
+    "_id": "zwavews.0.nodeID_003.info.device_class.basic",
+    "acl": {
+      "object": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    }
+  },
+  "zwavews.0.nodeID_003.info.device_class.basic.key": {
+    "type": "state",
+    "common": {
+      "id": "key",
+      "name": "key",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173065,
+    "_id": "zwavews.0.nodeID_003.info.device_class.basic.key",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 4,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_class.basic.label": {
+    "type": "state",
+    "common": {
+      "id": "label",
+      "name": "label",
+      "role": "text",
+      "type": "mixed",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173076,
+    "_id": "zwavews.0.nodeID_003.info.device_class.basic.label",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": "Routing End Node",
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_class.generic": {
+    "type": "channel",
+    "common": {
+      "name": "generic"
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173087,
+    "_id": "zwavews.0.nodeID_003.info.device_class.generic",
+    "acl": {
+      "object": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    }
+  },
+  "zwavews.0.nodeID_003.info.device_class.generic.key": {
+    "type": "state",
+    "common": {
+      "id": "key",
+      "name": "key",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173092,
+    "_id": "zwavews.0.nodeID_003.info.device_class.generic.key",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 17,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_class.generic.label": {
+    "type": "state",
+    "common": {
+      "id": "label",
+      "name": "label",
+      "role": "text",
+      "type": "mixed",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173102,
+    "_id": "zwavews.0.nodeID_003.info.device_class.generic.label",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": "Multilevel Switch",
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_class.specific": {
+    "type": "channel",
+    "common": {
+      "name": "specific"
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173113,
+    "_id": "zwavews.0.nodeID_003.info.device_class.specific",
+    "acl": {
+      "object": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    }
+  },
+  "zwavews.0.nodeID_003.info.device_class.specific.key": {
+    "type": "state",
+    "common": {
+      "id": "key",
+      "name": "key",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173117,
+    "_id": "zwavews.0.nodeID_003.info.device_class.specific.key",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 6,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_class.specific.label": {
+    "type": "state",
+    "common": {
+      "id": "label",
+      "name": "label",
+      "role": "text",
+      "type": "mixed",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173128,
+    "_id": "zwavews.0.nodeID_003.info.device_class.specific.label",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": "Motor Control Class B",
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_config": {
+    "type": "channel",
+    "common": {
+      "name": "device_config"
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172533,
+    "_id": "zwavews.0.nodeID_003.info.device_config",
+    "acl": {
+      "object": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    }
+  },
+  "zwavews.0.nodeID_003.info.device_config.associations": {
+    "type": "channel",
+    "common": {
+      "name": "associations"
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172656,
+    "_id": "zwavews.0.nodeID_003.info.device_config.associations",
+    "acl": {
+      "object": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    }
+  },
+  "zwavews.0.nodeID_003.info.device_config.associations.1": {
+    "type": "channel",
+    "common": {
+      "name": "1"
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172660,
+    "_id": "zwavews.0.nodeID_003.info.device_config.associations.1",
+    "acl": {
+      "object": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    }
+  },
+  "zwavews.0.nodeID_003.info.device_config.associations.1.description": {
+    "type": "state",
+    "common": {
+      "id": "description",
+      "name": "description",
+      "role": "text",
+      "type": "mixed",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784706044067,
+    "_id": "zwavews.0.nodeID_003.info.device_config.associations.1.description",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": "Devices in this group will be switched on or off with a momentary switch click or a toggle switch position change.",
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_config.associations.1.group_id": {
+    "type": "state",
+    "common": {
+      "id": "groupId",
+      "name": "groupId",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172666,
+    "_id": "zwavews.0.nodeID_003.info.device_config.associations.1.group_id",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 1,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_config.associations.1.is_lifeline": {
+    "type": "state",
+    "common": {
+      "id": "isLifeline",
+      "name": "isLifeline",
+      "role": "switch",
+      "type": "boolean",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172701,
+    "_id": "zwavews.0.nodeID_003.info.device_config.associations.1.is_lifeline",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": false,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_config.associations.1.label": {
+    "type": "state",
+    "common": {
+      "id": "label",
+      "name": "label",
+      "role": "text",
+      "type": "mixed",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172676,
+    "_id": "zwavews.0.nodeID_003.info.device_config.associations.1.label",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": "Momentary Click",
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_config.associations.1.max_nodes": {
+    "type": "state",
+    "common": {
+      "id": "maxNodes",
+      "name": "maxNodes",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172688,
+    "_id": "zwavews.0.nodeID_003.info.device_config.associations.1.max_nodes",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 16,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_config.associations.1.multi_channel": {
+    "type": "state",
+    "common": {
+      "id": "multiChannel",
+      "name": "multiChannel",
+      "role": "text",
+      "type": "mixed",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172722,
+    "_id": "zwavews.0.nodeID_003.info.device_config.associations.1.multi_channel",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": "auto",
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_config.associations.2": {
+    "type": "channel",
+    "common": {
+      "name": "2"
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172733,
+    "_id": "zwavews.0.nodeID_003.info.device_config.associations.2",
+    "acl": {
+      "object": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    }
+  },
+  "zwavews.0.nodeID_003.info.device_config.associations.2.description": {
+    "type": "state",
+    "common": {
+      "id": "description",
+      "name": "description",
+      "role": "text",
+      "type": "mixed",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784706044092,
+    "_id": "zwavews.0.nodeID_003.info.device_config.associations.2.description",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": "Devices in this group will change their level while holding a momentary switch. Inactive when toggle switches are used or in gate mode.",
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_config.associations.2.group_id": {
+    "type": "state",
+    "common": {
+      "id": "groupId",
+      "name": "groupId",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172737,
+    "_id": "zwavews.0.nodeID_003.info.device_config.associations.2.group_id",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 2,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_config.associations.2.is_lifeline": {
+    "type": "state",
+    "common": {
+      "id": "isLifeline",
+      "name": "isLifeline",
+      "role": "switch",
+      "type": "boolean",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172765,
+    "_id": "zwavews.0.nodeID_003.info.device_config.associations.2.is_lifeline",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": false,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_config.associations.2.label": {
+    "type": "state",
+    "common": {
+      "id": "label",
+      "name": "label",
+      "role": "text",
+      "type": "mixed",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172747,
+    "_id": "zwavews.0.nodeID_003.info.device_config.associations.2.label",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": "Momentary Hold",
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_config.associations.2.max_nodes": {
+    "type": "state",
+    "common": {
+      "id": "maxNodes",
+      "name": "maxNodes",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172757,
+    "_id": "zwavews.0.nodeID_003.info.device_config.associations.2.max_nodes",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 16,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_config.associations.2.multi_channel": {
+    "type": "state",
+    "common": {
+      "id": "multiChannel",
+      "name": "multiChannel",
+      "role": "text",
+      "type": "mixed",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172773,
+    "_id": "zwavews.0.nodeID_003.info.device_config.associations.2.multi_channel",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": "auto",
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_config.associations.3": {
+    "type": "channel",
+    "common": {
+      "name": "3"
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172781,
+    "_id": "zwavews.0.nodeID_003.info.device_config.associations.3",
+    "acl": {
+      "object": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    }
+  },
+  "zwavews.0.nodeID_003.info.device_config.associations.3.group_id": {
+    "type": "state",
+    "common": {
+      "id": "groupId",
+      "name": "groupId",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172786,
+    "_id": "zwavews.0.nodeID_003.info.device_config.associations.3.group_id",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 3,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_config.associations.3.is_lifeline": {
+    "type": "state",
+    "common": {
+      "id": "isLifeline",
+      "name": "isLifeline",
+      "role": "switch",
+      "type": "boolean",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172817,
+    "_id": "zwavews.0.nodeID_003.info.device_config.associations.3.is_lifeline",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": true,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_config.associations.3.label": {
+    "type": "state",
+    "common": {
+      "id": "label",
+      "name": "label",
+      "role": "text",
+      "type": "mixed",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172795,
+    "_id": "zwavews.0.nodeID_003.info.device_config.associations.3.label",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": "Lifeline",
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_config.associations.3.max_nodes": {
+    "type": "state",
+    "common": {
+      "id": "maxNodes",
+      "name": "maxNodes",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172803,
+    "_id": "zwavews.0.nodeID_003.info.device_config.associations.3.max_nodes",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 1,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_config.associations.3.multi_channel": {
+    "type": "state",
+    "common": {
+      "id": "multiChannel",
+      "name": "multiChannel",
+      "role": "text",
+      "type": "mixed",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172825,
+    "_id": "zwavews.0.nodeID_003.info.device_config.associations.3.multi_channel",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": "auto",
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_config.description": {
+    "type": "state",
+    "common": {
+      "id": "description",
+      "name": "description",
+      "role": "text",
+      "type": "mixed",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172583,
+    "_id": "zwavews.0.nodeID_003.info.device_config.description",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": "Roller Shutter 2",
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_config.devices": {
+    "type": "channel",
+    "common": {
+      "name": "devices"
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172590,
+    "_id": "zwavews.0.nodeID_003.info.device_config.devices",
+    "acl": {
+      "object": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    }
+  },
+  "zwavews.0.nodeID_003.info.device_config.devices.product_id": {
+    "type": "state",
+    "common": {
+      "id": "productId",
+      "name": "productId",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172602,
+    "_id": "zwavews.0.nodeID_003.info.device_config.devices.product_id",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 16384,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_config.devices.product_type": {
+    "type": "state",
+    "common": {
+      "id": "productType",
+      "name": "productType",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172594,
+    "_id": "zwavews.0.nodeID_003.info.device_config.devices.product_type",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 770,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_config.filename": {
+    "type": "state",
+    "common": {
+      "id": "filename",
+      "name": "filename",
+      "role": "text",
+      "type": "mixed",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172536,
+    "_id": "zwavews.0.nodeID_003.info.device_config.filename",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": "/root/.zwave-js-ui/.config-db/devices/0x010f/fgr-222_24.24_255.255.json",
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_config.firmware_version": {
+    "type": "channel",
+    "common": {
+      "name": "firmware_version"
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172620,
+    "_id": "zwavews.0.nodeID_003.info.device_config.firmware_version",
+    "acl": {
+      "object": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    }
+  },
+  "zwavews.0.nodeID_003.info.device_config.firmware_version.max": {
+    "type": "state",
+    "common": {
+      "id": "max",
+      "name": "max",
+      "role": "text",
+      "type": "mixed",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172637,
+    "_id": "zwavews.0.nodeID_003.info.device_config.firmware_version.max",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": "255.255",
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_config.firmware_version.min": {
+    "type": "state",
+    "common": {
+      "id": "min",
+      "name": "min",
+      "role": "text",
+      "type": "mixed",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172625,
+    "_id": "zwavews.0.nodeID_003.info.device_config.firmware_version.min",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": "24.24",
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_config.is_embedded": {
+    "type": "state",
+    "common": {
+      "id": "isEmbedded",
+      "name": "isEmbedded",
+      "role": "switch",
+      "type": "boolean",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172545,
+    "_id": "zwavews.0.nodeID_003.info.device_config.is_embedded",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": true,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_config.label": {
+    "type": "state",
+    "common": {
+      "id": "label",
+      "name": "label",
+      "role": "text",
+      "type": "mixed",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172575,
+    "_id": "zwavews.0.nodeID_003.info.device_config.label",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": "FGR-222",
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_config.manufacturer": {
+    "type": "state",
+    "common": {
+      "id": "manufacturer",
+      "name": "manufacturer",
+      "role": "text",
+      "type": "mixed",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172554,
+    "_id": "zwavews.0.nodeID_003.info.device_config.manufacturer",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": "Fibargroup",
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_config.manufacturer_id": {
+    "type": "state",
+    "common": {
+      "id": "manufacturerId",
+      "name": "manufacturerId",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172565,
+    "_id": "zwavews.0.nodeID_003.info.device_config.manufacturer_id",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 271,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_config.metadata": {
+    "type": "channel",
+    "common": {
+      "name": "metadata"
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784706044131,
+    "_id": "zwavews.0.nodeID_003.info.device_config.metadata",
+    "acl": {
+      "object": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    }
+  },
+  "zwavews.0.nodeID_003.info.device_config.metadata.exclusion": {
+    "type": "state",
+    "common": {
+      "id": "exclusion",
+      "name": "exclusion",
+      "role": "text",
+      "type": "mixed",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784706044143,
+    "_id": "zwavews.0.nodeID_003.info.device_config.metadata.exclusion",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": "Make sure the device is powered, then quickly press the B-button or a push button connected to the S1 terminal three times.",
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_config.metadata.inclusion": {
+    "type": "state",
+    "common": {
+      "id": "inclusion",
+      "name": "inclusion",
+      "role": "text",
+      "type": "mixed",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784706044135,
+    "_id": "zwavews.0.nodeID_003.info.device_config.metadata.inclusion",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": "Connect the power supply, then quickly press the B-button or a push button connected to the S1 terminal three times.",
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_config.metadata.manual": {
+    "type": "state",
+    "common": {
+      "id": "manual",
+      "name": "manual",
+      "role": "text",
+      "type": "mixed",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784706044166,
+    "_id": "zwavews.0.nodeID_003.info.device_config.metadata.manual",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": "https://manuals.fibaro.com/content/manuals/en/FGR-222/FGR-222-EN-A-v1.2.pdf",
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_config.metadata.reset": {
+    "type": "state",
+    "common": {
+      "id": "reset",
+      "name": "reset",
+      "role": "text",
+      "type": "mixed",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784706044154,
+    "_id": "zwavews.0.nodeID_003.info.device_config.metadata.reset",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": "1. Make sure the device is powered.\n2. Press and hold the B-button for about 14 seconds until the LED indicator glows yellow.\n3. Release the B-button and briefly press it again.",
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_config.preferred": {
+    "type": "state",
+    "common": {
+      "id": "preferred",
+      "name": "preferred",
+      "role": "switch",
+      "type": "boolean",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172646,
+    "_id": "zwavews.0.nodeID_003.info.device_config.preferred",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": false,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_config.proprietary": {
+    "type": "channel",
+    "common": {
+      "name": "proprietary"
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172832,
+    "_id": "zwavews.0.nodeID_003.info.device_config.proprietary",
+    "acl": {
+      "object": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    }
+  },
+  "zwavews.0.nodeID_003.info.device_config.proprietary.fibaroCCs": {
+    "type": "state",
+    "common": {
+      "id": "nodeID_003.info.device_config.proprietary.fibaroCCs",
+      "name": "nodeID_003.info.device_config.proprietary.fibaroCCs",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172834,
+    "_id": "zwavews.0.nodeID_003.info.device_config.proprietary.fibaroCCs",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 38,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.device_database_url": {
+    "type": "state",
+    "common": {
+      "id": "deviceDatabaseUrl",
+      "name": "deviceDatabaseUrl",
+      "role": "text",
+      "type": "mixed",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173165,
+    "_id": "zwavews.0.nodeID_003.info.device_database_url",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": "https://devices.zwave-js.io/?jumpTo=0x010f:0x0302:0x1000:25.25",
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.endpoints": {
+    "type": "channel",
+    "common": {
+      "name": "endpoints"
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172854,
+    "_id": "zwavews.0.nodeID_003.info.endpoints",
+    "acl": {
+      "object": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    }
+  },
+  "zwavews.0.nodeID_003.info.endpoints.commandClasses": {
+    "type": "channel",
+    "common": {
+      "name": "commandClasses"
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172951,
+    "_id": "zwavews.0.nodeID_003.info.endpoints.commandClasses",
+    "acl": {
+      "object": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    }
+  },
+  "zwavews.0.nodeID_003.info.endpoints.commandClasses.id": {
+    "type": "state",
+    "common": {
+      "id": "id",
+      "name": "id",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172955,
+    "_id": "zwavews.0.nodeID_003.info.endpoints.commandClasses.id",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 117,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.endpoints.commandClasses.is_secure": {
+    "type": "state",
+    "common": {
+      "id": "isSecure",
+      "name": "isSecure",
+      "role": "switch",
+      "type": "boolean",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172980,
+    "_id": "zwavews.0.nodeID_003.info.endpoints.commandClasses.is_secure",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": false,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.endpoints.commandClasses.name": {
+    "type": "state",
+    "common": {
+      "id": "name",
+      "name": "name",
+      "role": "text",
+      "type": "mixed",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172964,
+    "_id": "zwavews.0.nodeID_003.info.endpoints.commandClasses.name",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": "Protection",
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.endpoints.commandClasses.version": {
+    "type": "state",
+    "common": {
+      "id": "version",
+      "name": "version",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172973,
+    "_id": "zwavews.0.nodeID_003.info.endpoints.commandClasses.version",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 2,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.endpoints.device_class": {
+    "type": "channel",
+    "common": {
+      "name": "device_class"
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172875,
+    "_id": "zwavews.0.nodeID_003.info.endpoints.device_class",
+    "acl": {
+      "object": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    }
+  },
+  "zwavews.0.nodeID_003.info.endpoints.device_class.basic": {
+    "type": "channel",
+    "common": {
+      "name": "basic"
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172878,
+    "_id": "zwavews.0.nodeID_003.info.endpoints.device_class.basic",
+    "acl": {
+      "object": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    }
+  },
+  "zwavews.0.nodeID_003.info.endpoints.device_class.basic.key": {
+    "type": "state",
+    "common": {
+      "id": "key",
+      "name": "key",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172882,
+    "_id": "zwavews.0.nodeID_003.info.endpoints.device_class.basic.key",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 4,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.endpoints.device_class.basic.label": {
+    "type": "state",
+    "common": {
+      "id": "label",
+      "name": "label",
+      "role": "text",
+      "type": "mixed",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172890,
+    "_id": "zwavews.0.nodeID_003.info.endpoints.device_class.basic.label",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": "Routing End Node",
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.endpoints.device_class.generic": {
+    "type": "channel",
+    "common": {
+      "name": "generic"
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172899,
+    "_id": "zwavews.0.nodeID_003.info.endpoints.device_class.generic",
+    "acl": {
+      "object": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    }
+  },
+  "zwavews.0.nodeID_003.info.endpoints.device_class.generic.key": {
+    "type": "state",
+    "common": {
+      "id": "key",
+      "name": "key",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172902,
+    "_id": "zwavews.0.nodeID_003.info.endpoints.device_class.generic.key",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 17,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.endpoints.device_class.generic.label": {
+    "type": "state",
+    "common": {
+      "id": "label",
+      "name": "label",
+      "role": "text",
+      "type": "mixed",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172909,
+    "_id": "zwavews.0.nodeID_003.info.endpoints.device_class.generic.label",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": "Multilevel Switch",
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.endpoints.device_class.specific": {
+    "type": "channel",
+    "common": {
+      "name": "specific"
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172927,
+    "_id": "zwavews.0.nodeID_003.info.endpoints.device_class.specific",
+    "acl": {
+      "object": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    }
+  },
+  "zwavews.0.nodeID_003.info.endpoints.device_class.specific.key": {
+    "type": "state",
+    "common": {
+      "id": "key",
+      "name": "key",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172931,
+    "_id": "zwavews.0.nodeID_003.info.endpoints.device_class.specific.key",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 6,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.endpoints.device_class.specific.label": {
+    "type": "state",
+    "common": {
+      "id": "label",
+      "name": "label",
+      "role": "text",
+      "type": "mixed",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172941,
+    "_id": "zwavews.0.nodeID_003.info.endpoints.device_class.specific.label",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": "Motor Control Class B",
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.endpoints.index": {
+    "type": "state",
+    "common": {
+      "id": "index",
+      "name": "index",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172865,
+    "_id": "zwavews.0.nodeID_003.info.endpoints.index",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 0,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.endpoints.node_id": {
+    "type": "state",
+    "common": {
+      "id": "nodeId",
+      "name": "nodeId",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172857,
+    "_id": "zwavews.0.nodeID_003.info.endpoints.node_id",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 3,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.firmware_version": {
+    "type": "state",
+    "common": {
+      "id": "firmwareVersion",
+      "name": "firmwareVersion",
+      "role": "text",
+      "type": "mixed",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172514,
+    "_id": "zwavews.0.nodeID_003.info.firmware_version",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": "25.25",
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.has_s_u_c_return_route": {
+    "type": "state",
+    "common": {
+      "id": "hasSUCReturnRoute",
+      "name": "hasSUCReturnRoute",
+      "role": "switch",
+      "type": "boolean",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173697,
+    "_id": "zwavews.0.nodeID_003.info.has_s_u_c_return_route",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": true,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.highest_security_class": {
+    "type": "state",
+    "common": {
+      "id": "highestSecurityClass",
+      "name": "highestSecurityClass",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173630,
+    "_id": "zwavews.0.nodeID_003.info.highest_security_class",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": -1,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.index": {
+    "type": "state",
+    "common": {
+      "id": "index",
+      "name": "index",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172436,
+    "_id": "zwavews.0.nodeID_003.info.index",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 0,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.interview_attempts": {
+    "type": "state",
+    "common": {
+      "id": "interviewAttempts",
+      "name": "interviewAttempts",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172848,
+    "_id": "zwavews.0.nodeID_003.info.interview_attempts",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 0,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.interview_stage": {
+    "type": "state",
+    "common": {
+      "id": "interviewStage",
+      "name": "interviewStage",
+      "role": "text",
+      "type": "mixed",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173139,
+    "_id": "zwavews.0.nodeID_003.info.interview_stage",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": "Complete",
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.is_controller_node": {
+    "type": "state",
+    "common": {
+      "id": "isControllerNode",
+      "name": "isControllerNode",
+      "role": "switch",
+      "type": "boolean",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173640,
+    "_id": "zwavews.0.nodeID_003.info.is_controller_node",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": false,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.is_frequent_listening": {
+    "type": "state",
+    "common": {
+      "id": "isFrequentListening",
+      "name": "isFrequentListening",
+      "role": "switch",
+      "type": "boolean",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172986,
+    "_id": "zwavews.0.nodeID_003.info.is_frequent_listening",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": false,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.is_listening": {
+    "type": "state",
+    "common": {
+      "id": "isListening",
+      "name": "isListening",
+      "role": "switch",
+      "type": "boolean",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172454,
+    "_id": "zwavews.0.nodeID_003.info.is_listening",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": true,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.is_routing": {
+    "type": "state",
+    "common": {
+      "id": "isRouting",
+      "name": "isRouting",
+      "role": "switch",
+      "type": "boolean",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172460,
+    "_id": "zwavews.0.nodeID_003.info.is_routing",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": true,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.is_secure": {
+    "type": "state",
+    "common": {
+      "id": "isSecure",
+      "name": "isSecure",
+      "role": "switch",
+      "type": "boolean",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172469,
+    "_id": "zwavews.0.nodeID_003.info.is_secure",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": false,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.keep_awake": {
+    "type": "state",
+    "common": {
+      "id": "keepAwake",
+      "name": "keepAwake",
+      "role": "switch",
+      "type": "boolean",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173655,
+    "_id": "zwavews.0.nodeID_003.info.keep_awake",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": false,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.label": {
+    "type": "state",
+    "common": {
+      "id": "label",
+      "name": "label",
+      "role": "text",
+      "type": "mixed",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172841,
+    "_id": "zwavews.0.nodeID_003.info.label",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": "FGR-222",
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.last_seen": {
+    "type": "state",
+    "common": {
+      "id": "lastSeen",
+      "name": "lastSeen",
+      "role": "text",
+      "type": "mixed",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173666,
+    "_id": "zwavews.0.nodeID_003.info.last_seen",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": "2026-12-19T08:25:01.307Z",
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.manufacturer": {
+    "type": "state",
+    "common": {
+      "id": "manufacturer",
+      "name": "manufacturer",
+      "role": "text",
+      "type": "mixed",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173705,
+    "_id": "zwavews.0.nodeID_003.info.manufacturer",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": "Fibargroup",
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.manufacturer_id": {
+    "type": "state",
+    "common": {
+      "id": "manufacturerId",
+      "name": "manufacturerId",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172476,
+    "_id": "zwavews.0.nodeID_003.info.manufacturer_id",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 271,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.max_data_rate": {
+    "type": "state",
+    "common": {
+      "id": "maxDataRate",
+      "name": "maxDataRate",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172992,
+    "_id": "zwavews.0.nodeID_003.info.max_data_rate",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 40000,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.name": {
+    "type": "state",
+    "common": {
+      "id": "name",
+      "name": "name",
+      "role": "text",
+      "type": "mixed",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172525,
+    "_id": "zwavews.0.nodeID_003.info.name",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": "rollo.kueche",
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.node_id": {
+    "type": "state",
+    "common": {
+      "id": "nodeId",
+      "name": "nodeId",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172430,
+    "_id": "zwavews.0.nodeID_003.info.node_id",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 3,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.node_type": {
+    "type": "state",
+    "common": {
+      "id": "nodeType",
+      "name": "nodeType",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173047,
+    "_id": "zwavews.0.nodeID_003.info.node_type",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 1,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.product_id": {
+    "type": "state",
+    "common": {
+      "id": "productId",
+      "name": "productId",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172488,
+    "_id": "zwavews.0.nodeID_003.info.product_id",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 4096,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.product_type": {
+    "type": "state",
+    "common": {
+      "id": "productType",
+      "name": "productType",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101172496,
+    "_id": "zwavews.0.nodeID_003.info.product_type",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 770,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.protocol": {
+    "type": "state",
+    "common": {
+      "id": "protocol",
+      "name": "protocol",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173676,
+    "_id": "zwavews.0.nodeID_003.info.protocol",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 0,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.protocol_version": {
+    "type": "state",
+    "common": {
+      "id": "protocolVersion",
+      "name": "protocolVersion",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173015,
+    "_id": "zwavews.0.nodeID_003.info.protocol_version",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 3,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.statistics": {
+    "type": "channel",
+    "common": {
+      "name": "statistics"
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173177,
+    "_id": "zwavews.0.nodeID_003.info.statistics",
+    "acl": {
+      "object": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    }
+  },
+  "zwavews.0.nodeID_003.info.statistics.commands_dropped_r_x": {
+    "type": "state",
+    "common": {
+      "id": "commandsDroppedRX",
+      "name": "commandsDroppedRX",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173432,
+    "_id": "zwavews.0.nodeID_003.info.statistics.commands_dropped_r_x",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 0,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.statistics.commands_dropped_t_x": {
+    "type": "state",
+    "common": {
+      "id": "commandsDroppedTX",
+      "name": "commandsDroppedTX",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173444,
+    "_id": "zwavews.0.nodeID_003.info.statistics.commands_dropped_t_x",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 0,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.statistics.commands_r_x": {
+    "type": "state",
+    "common": {
+      "id": "commandsRX",
+      "name": "commandsRX",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173193,
+    "_id": "zwavews.0.nodeID_003.info.statistics.commands_r_x",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 0,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.statistics.commands_t_x": {
+    "type": "state",
+    "common": {
+      "id": "commandsTX",
+      "name": "commandsTX",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173181,
+    "_id": "zwavews.0.nodeID_003.info.statistics.commands_t_x",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 1,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.statistics.last_seen": {
+    "type": "state",
+    "common": {
+      "id": "lastSeen",
+      "name": "lastSeen",
+      "role": "text",
+      "type": "mixed",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173467,
+    "_id": "zwavews.0.nodeID_003.info.statistics.last_seen",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": "2026-12-19T08:25:01.307Z",
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.statistics.lwr": {
+    "type": "channel",
+    "common": {
+      "name": "lwr"
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173503,
+    "_id": "zwavews.0.nodeID_003.info.statistics.lwr",
+    "acl": {
+      "object": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    }
+  },
+  "zwavews.0.nodeID_003.info.statistics.lwr.protocol_data_rate": {
+    "type": "state",
+    "common": {
+      "id": "protocolDataRate",
+      "name": "protocolDataRate",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173508,
+    "_id": "zwavews.0.nodeID_003.info.statistics.lwr.protocol_data_rate",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 2,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.statistics.lwr.repeaterRSSI": {
+    "type": "state",
+    "common": {
+      "id": "nodeID_003.info.statistics.lwr.repeaterRSSI",
+      "name": "nodeID_003.info.statistics.lwr.repeaterRSSI",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173559,
+    "_id": "zwavews.0.nodeID_003.info.statistics.lwr.repeaterRSSI",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 0,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.statistics.lwr.repeaters": {
+    "type": "state",
+    "common": {
+      "id": "nodeID_003.info.statistics.lwr.repeaters",
+      "name": "nodeID_003.info.statistics.lwr.repeaters",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173530,
+    "_id": "zwavews.0.nodeID_003.info.statistics.lwr.repeaters",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 72,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.statistics.lwr.routeFailedBetween": {
+    "type": "state",
+    "common": {
+      "id": "nodeID_003.info.statistics.lwr.routeFailedBetween",
+      "name": "nodeID_003.info.statistics.lwr.routeFailedBetween",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784705798360,
+    "_id": "zwavews.0.nodeID_003.info.statistics.lwr.routeFailedBetween",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 78,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.statistics.lwr.rssi": {
+    "type": "state",
+    "common": {
+      "id": "rssi",
+      "name": "rssi",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173548,
+    "_id": "zwavews.0.nodeID_003.info.statistics.lwr.rssi",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": -86,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.statistics.nlwr": {
+    "type": "channel",
+    "common": {
+      "name": "nlwr"
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173574,
+    "_id": "zwavews.0.nodeID_003.info.statistics.nlwr",
+    "acl": {
+      "object": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    }
+  },
+  "zwavews.0.nodeID_003.info.statistics.nlwr.protocol_data_rate": {
+    "type": "state",
+    "common": {
+      "id": "protocolDataRate",
+      "name": "protocolDataRate",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173578,
+    "_id": "zwavews.0.nodeID_003.info.statistics.nlwr.protocol_data_rate",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 2,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.statistics.nlwr.repeaterRSSI": {
+    "type": "state",
+    "common": {
+      "id": "nodeID_003.info.statistics.nlwr.repeaterRSSI",
+      "name": "nodeID_003.info.statistics.nlwr.repeaterRSSI",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173616,
+    "_id": "zwavews.0.nodeID_003.info.statistics.nlwr.repeaterRSSI",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 0,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.statistics.nlwr.repeaters": {
+    "type": "state",
+    "common": {
+      "id": "nodeID_003.info.statistics.nlwr.repeaters",
+      "name": "nodeID_003.info.statistics.nlwr.repeaters",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173588,
+    "_id": "zwavews.0.nodeID_003.info.statistics.nlwr.repeaters",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 80,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.statistics.nlwr.routeFailedBetween": {
+    "type": "state",
+    "common": {
+      "id": "nodeID_003.info.statistics.nlwr.routeFailedBetween",
+      "name": "nodeID_003.info.statistics.nlwr.routeFailedBetween",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784104356713,
+    "_id": "zwavews.0.nodeID_003.info.statistics.nlwr.routeFailedBetween",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 78,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.statistics.nlwr.rssi": {
+    "type": "state",
+    "common": {
+      "id": "rssi",
+      "name": "rssi",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173606,
+    "_id": "zwavews.0.nodeID_003.info.statistics.nlwr.rssi",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": -45,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.statistics.rssi": {
+    "type": "state",
+    "common": {
+      "id": "rssi",
+      "name": "rssi",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173494,
+    "_id": "zwavews.0.nodeID_003.info.statistics.rssi",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": -86,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.statistics.rtt": {
+    "type": "state",
+    "common": {
+      "id": "rtt",
+      "name": "rtt",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173483,
+    "_id": "zwavews.0.nodeID_003.info.statistics.rtt",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 28.5,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.statistics.timeout_response": {
+    "type": "state",
+    "common": {
+      "id": "timeoutResponse",
+      "name": "timeoutResponse",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173455,
+    "_id": "zwavews.0.nodeID_003.info.statistics.timeout_response",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 0,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.supportedDataRates": {
+    "type": "state",
+    "common": {
+      "id": "nodeID_003.info.supportedDataRates",
+      "name": "nodeID_003.info.supportedDataRates",
+      "role": "state",
+      "type": "number",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173006,
+    "_id": "zwavews.0.nodeID_003.info.supportedDataRates",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": 40000,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.supports_beaming": {
+    "type": "state",
+    "common": {
+      "id": "supportsBeaming",
+      "name": "supportsBeaming",
+      "role": "switch",
+      "type": "boolean",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173025,
+    "_id": "zwavews.0.nodeID_003.info.supports_beaming",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": true,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.info.supports_security": {
+    "type": "state",
+    "common": {
+      "id": "supportsSecurity",
+      "name": "supportsSecurity",
+      "role": "switch",
+      "type": "boolean",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1784101173035,
+    "_id": "zwavews.0.nodeID_003.info.supports_security",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": false,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.reInterview": {
+    "type": "state",
+    "common": {
+      "id": "reInterview",
+      "name": "Re-Interview",
+      "role": "button",
+      "type": "boolean",
+      "write": true,
+      "read": true,
+      "def": false
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1796149945303,
+    "_id": "zwavews.0.nodeID_003.reInterview",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": false,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.ready": {
+    "type": "state",
+    "common": {
+      "id": "ready",
+      "name": "ready",
+      "role": "indicator.reachable",
+      "type": "boolean",
+      "write": false,
+      "read": true,
+      "def": false
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1796149945299,
+    "_id": "zwavews.0.nodeID_003.ready",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": true,
+    "ack": true
+  },
+  "zwavews.0.nodeID_003.status": {
+    "type": "state",
+    "common": {
+      "id": "status",
+      "name": "status",
+      "role": "state",
+      "type": "string",
+      "write": false,
+      "read": true
+    },
+    "native": {},
+    "from": "system.adapter.zwavews.0",
+    "user": "system.user.admin",
+    "ts": 1796149945301,
+    "_id": "zwavews.0.nodeID_003.status",
+    "acl": {
+      "object": 1638,
+      "state": 1638,
+      "owner": "system.user.admin",
+      "ownerGroup": "system.group.administrator"
+    },
+    "val": "alive",
+    "ack": true
+  }
+}

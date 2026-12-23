@@ -24,5 +24,10 @@
 	"new Type event Warning in log": "nieuw Type gebeurtenis Waarschuwing in log",
 	"zwaveWS adapter settings": "Adapterinstellingen voor zwaveWS",
 	"devices": "Apparaten",
-	"Main Settings": "Hoofdinstellingen"
+	"Main Settings": "Hoofdinstellingen",
+	"HTTP": "HTTP",
+	"HTTPS": "HTTPS",
+	"WS": "WS",
+	"WSS (SSL)": "WSS (SSL)",
+	"Delete null states": "Lege toestanden verwijderen"
 }

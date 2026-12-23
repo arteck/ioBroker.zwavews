@@ -24,5 +24,10 @@
 	"new Type event Warning in log": "nuevo evento de tipo Advertencia en el registro",
 	"zwaveWS adapter settings": "Configuración del adaptador para zwaveWS",
 	"devices": "Dispositivos",
-	"Main Settings": "Configuración principal"
+	"Main Settings": "Configuración principal",
+	"HTTP": "HTTP",
+	"HTTPS": "HTTPS",
+	"WS": "WS",
+	"WSS (SSL)": "WSS (SSL)",
+	"Delete null states": "Eliminar estados nulos"
 }

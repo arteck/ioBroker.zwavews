@@ -1,4 +1,7 @@
 # Older changes
+## 1.0.2 (2026-07-15)
+* (arteck) fix notification messages (check you scripts)
+
 ## 1.0.1 (2026-07-15)
 * (arteck) fix bulb set color
 * (arteck) add delete null states button into adapter settings

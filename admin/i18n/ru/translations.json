@@ -24,5 +24,10 @@
 	"new Type event Warning in log": "новое предупреждение о событии типа в журнале",
 	"zwaveWS adapter settings": "Настройки адаптера для zwaveWS",
 	"devices": "Устройства",
-	"Main Settings": "Основные настройки"
+	"Main Settings": "Основные настройки",
+	"HTTP": "HTTP",
+	"HTTPS": "HTTPS",
+	"WS": "WS",
+	"WSS (SSL)": "WSS (SSL)",
+	"Delete null states": "Удалить пустые состояния"
 }

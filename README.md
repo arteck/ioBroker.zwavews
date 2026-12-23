@@ -41,7 +41,7 @@ Activate WS Server Settings in `zwave-js-ui` we use the Home Assistant Settings 
 <img width="1887" height="479" alt="grafik" src="https://github.com/user-attachments/assets/6ed8cf36-2d91-435f-91d7-86e430bb0c6c" />
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 1.2.1 (2026-12-23)
 * (DutchmanNL) add inclusion of new devices: switch `info.inclusion` (open for 240 seconds, then closes itself; a refused stop is repeated; one the adapter opened is closed at once if it is still open after a lost connection or an adapter restart, end time in `info.inclusion_deadline`), countdown `info.inclusion_timeout`, messages `info.inclusion_message` (opened, closed, security classes, PIN, device joined, interview), S2 PIN via `info.inclusion_pin` (cleared at adapter start); security classes and PIN are answered only for an inclusion the adapter opened
 * (DutchmanNL) fix "node added", "grant security classes" and "validate dsk and enter pin" events (read the fields Z-Wave JS sends); create `info.inclusion_status` and `info.exclusion_status`
 * (DutchmanNL) fix: a reconnect to Z-Wave JS no longer fakes key presses or scene events: stateless values (metadata `stateful: false`: Central Scene keys, Scene Activation, the Basic and Multilevel Switch event) are created but no longer written with their fallback (0 = KeyPressed, scene 1); only a value notification writes them
@@ -62,9 +62,6 @@ Activate WS Server Settings in `zwave-js-ui` we use the Home Assistant Settings 
 
 ### 1.0.3 (2026-07-15)
 * (arteck) fix thermostat set point
-
-### 1.0.2 (2026-07-15)
-* (arteck) fix notification messages (check you scripts)
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

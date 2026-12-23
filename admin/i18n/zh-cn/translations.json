@@ -24,5 +24,10 @@
 	"new Type event Warning in log": "日志中新类型事件警告",
 	"zwaveWS adapter settings": "zwaveWS 适配器设置",
 	"devices": "设备",
-	"Main Settings": "主要设置"
+	"Main Settings": "主要设置",
+	"HTTP": "HTTP",
+	"HTTPS": "HTTPS",
+	"WS": "WS",
+	"WSS (SSL)": "WSS (SSL)",
+	"Delete null states": "删除空状态"
 }

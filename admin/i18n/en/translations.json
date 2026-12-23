@@ -25,5 +25,9 @@
   "This allows you to decide whether messages are sent immediately after the adapter starts. If the checkbox is false, the last status is taken from the info.sendMessageAllowed DP.": "This allows you to decide whether messages are sent immediately after the adapter starts. If the checkbox is false, the last status is taken from the info.sendMessageAllowed DP.",
   "devices": "Devices",
   "Main Settings": "Main Settings",
-  "Delete null states": "Delete null states"
+  "Delete null states": "Delete null states",
+  "HTTP": "HTTP",
+  "HTTPS": "HTTPS",
+  "WS": "WS",
+  "WSS (SSL)": "WSS (SSL)"
 }
