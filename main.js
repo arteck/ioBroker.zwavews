@@ -9,6 +9,7 @@ const {adapterInfo} = require('./lib/messages');
 const {StatesController} = require('./lib/statesController');
 const {WebsocketController} = require('./lib/websocketController');
 const {Helper} = require('./lib/helper');
+const {InclusionController} = require('./lib/inclusionController');
 
 class zwavews extends core.Adapter {
     constructor(options) {
@@ -27,6 +28,7 @@ class zwavews extends core.Adapter {
         this.startListening = false;
         this.allNodesCreated = false;
         this.nodeCache = {};
+        this.inclusionController = null;
 
         this.on('ready', () => {
             this.onReady().catch((e) => this.log.error(`onReady error: ${e}`));
@@ -51,6 +53,14 @@ class zwavews extends core.Adapter {
 
         this.helper = new Helper(this, this.deviceCache);
         this.deviceManagement = new dmZwave(this);
+
+        this.inclusionController = new InclusionController(this);
+        // Frist eines im letzten Lauf selbst geöffneten Anlernens: ist es noch offen, wird es beendet
+        await this.inclusionController.restoreDeadline();
+        // Ein beim letzten Lauf offenes Anlernen gilt bis zum Startzustand von Z-Wave JS als geschlossen
+        await this.closeInclusion('adapter restarted');
+        this.subscribeStates('info.inclusion');
+        this.subscribeStates('info.inclusion_pin');
 
         if (this.config.wsOnStart) {
             this.setStateChanged('info.sendMessageAllowed', true, true);
@@ -207,6 +217,7 @@ class zwavews extends core.Adapter {
 
         wsClient.on('close', async () => {
             this.setStateChanged('info.connection', false, true);
+            await this.closeInclusion('connection to Z-Wave JS lost');
             await this.statesController.setAllAvailableToFalse();
             this.startListening = false;
             this.allNodesCreated = false;
@@ -242,6 +253,11 @@ class zwavews extends core.Adapter {
                         break;
                     }
                     case 'result': {
+                        // Ergebnisse der eigenen Anlern-Befehle (begin/stop inclusion, grant, PIN)
+                        if (this.inclusionController && await this.inclusionController.onResult(messageObj)) {
+                            break;
+                        }
+
                         if (messageObj.result?.success === true) {
                             this.setStateChanged('info.debugmessages', JSON.stringify(messageObj), true);
                             break;
@@ -258,6 +274,10 @@ class zwavews extends core.Adapter {
                                 this.log.info(`Set API-Schema to ${constant.api_schema}`);
                             }
                             break;
+                        }
+
+                        if (this.inclusionController) {
+                            await this.inclusionController.onStartState(messageObj.result.state);
                         }
 
                         const {nodes: allNodes} = messageObj.result.state;
@@ -300,6 +320,8 @@ class zwavews extends core.Adapter {
                         const nodeId = eventTyp.nodeId; // undefined für Controller/Driver-Events
                         // Zentral berechnet – nodeId kann bei Controller/Driver-Events undefined sein
                         const formattedNodeId = nodeId != null ? utils.formatNodeId(nodeId) : null;
+
+                        await this.inclusionEvent(eventTyp);
 
                         switch (eventTyp.event) {
                             case 'value updated':
@@ -416,17 +438,15 @@ class zwavews extends core.Adapter {
 
                             // ── Neue Event-Handler ──
 
-                            case 'node added':
-                                // Controller-Event (kein nodeId) – args: [zwaveNode]
-                                if (eventTyp.args && eventTyp.args.length > 0) {
-                                    const newNode = eventTyp.args[0];
-                                    const addedNodeId = newNode?.id;
-                                    if (addedNodeId) {
-                                        await this.helper.createNode(addedNodeId, newNode);
-                                        this.log.info(`<zwavews> Node ${addedNodeId} added`);
-                                    }
+                            case 'node added': {
+                                // Controller-Event (kein nodeId) – node: NodeState, result: {lowSecurity}
+                                // Die Objekte legt das "ready"-Event nach dem Interview mit Namen und Werten an.
+                                const addedNodeId = eventTyp.node?.nodeId;
+                                if (addedNodeId != null) {
+                                    this.log.info(`<zwavews> Node ${utils.formatNodeId(addedNodeId)} added`);
                                 }
                                 break;
+                            }
 
                             case 'interview progress':
                                 // Node-Event – args: [zwaveNode, {progress, stage}]
@@ -598,19 +618,20 @@ class zwavews extends core.Adapter {
                                 break;
 
                             case 'grant security classes':
-                                // Controller-Event (kein nodeId)
-                                if (eventTyp.args && eventTyp.args.length > 0) {
-                                    const requested = eventTyp.args[0];
-                                    this.log.info(`<zwavews> Grant security classes requested: ${JSON.stringify(requested)}`);
-                                }
+                                // Controller-Event (kein nodeId) – requested: {securityClasses, clientSideAuth}
+                                // Beantwortet vom InclusionController (inclusionEvent)
+                                this.log.info(`<zwavews> Grant security classes requested: ${JSON.stringify(eventTyp.requested)}`);
                                 break;
 
-                            case 'validate dsk':
-                                // Controller-Event (kein nodeId)
-                                if (eventTyp.args && eventTyp.args.length > 0) {
-                                    const dsk = eventTyp.args[0];
-                                    this.log.info(`<zwavews> Validate DSK: ${dsk}`);
-                                }
+                            case 'validate dsk and enter pin':
+                                // Controller-Event (kein nodeId) – dsk: DSK ohne die ersten 5 Ziffern (= PIN)
+                                // Die PIN kommt über info.inclusion_pin (InclusionController)
+                                this.log.info(`<zwavews> Validate DSK: _____${eventTyp.dsk}`);
+                                break;
+
+                            case 'inclusion state changed':
+                                // Controller-Event (kein nodeId) – state: InclusionState (InclusionController)
+                                this.log.debug(`<zwavews> Inclusion state changed: ${eventTyp.state}`);
                                 break;
 
                             case 'inclusion aborted':
@@ -681,8 +702,93 @@ class zwavews extends core.Adapter {
         }
     }
 
+    /**
+     * Führt fn in derselben Warteschlange (Mutex) wie messageParse aus, damit es sich nicht
+     * mit einer gerade laufenden Nachricht verzahnt. Nie aus messageParse heraus aufrufen
+     * (würde auf sich selbst warten).
+     *
+     * @param {() => Promise<void>} fn Die auszuführende Funktion
+     */
+    async runSerialized(fn) {
+        const prev = this.messageParseMutex;
+        const run = (async () => {
+            try {
+                await prev;
+            } catch {
+                // ignore
+            }
+            await fn();
+        })();
+        // vor dem ersten await eingereiht; die Warteschlange läuft auch weiter, wenn fn wirft
+        this.messageParseMutex = run.catch(() => {});
+        await run;
+    }
+
+    /**
+     * Meldet das Anlernen als geschlossen, z.B. wenn die Verbindung zu Z-Wave JS weg ist.
+     * Läuft im Mutex von messageParse: ein Event davor ist dann ganz verarbeitet, eines danach
+     * zählt erst wieder nach dem nächsten Startzustand. Fehler werden nur geloggt.
+     *
+     * @param {string} reason Grund für info.inclusion_message
+     */
+    async closeInclusion(reason) {
+        const controller = this.inclusionController;
+        if (!controller) {
+            return;
+        }
+        await this.runSerialized(async () => {
+            try {
+                await controller.close(reason);
+            } catch (e) {
+                this.log.error(`closeInclusion error: ${e && e.message ? e.message : String(e)}`);
+            }
+        });
+    }
+
+    /**
+     * Ein Schreiben auf info.inclusion oder info.inclusion_pin, im Mutex von messageParse.
+     * Fehler werden nur geloggt.
+     *
+     * @param {() => Promise<void>} fn Der Aufruf des InclusionControllers
+     */
+    async inclusionWrite(fn) {
+        await this.runSerialized(async () => {
+            try {
+                await fn();
+            } catch (e) {
+                this.log.error(`inclusion error: ${e && e.message ? e.message : String(e)}`);
+            }
+        });
+    }
+
+    /**
+     * Gibt ein Event an den InclusionController weiter. Nur aus messageParse aufrufen
+     * (hält den Mutex schon). Fehler werden nur geloggt.
+     *
+     * @param {object} event Das Event (messageObj.event)
+     */
+    async inclusionEvent(event) {
+        if (!this.inclusionController) {
+            return;
+        }
+        try {
+            await this.inclusionController.onEvent(event);
+        } catch (e) {
+            this.log.error(`inclusion event error: ${e && e.message ? e.message : String(e)}`);
+        }
+    }
+
     async onUnload(callback) {
         try {
+            if (this.inclusionController) {
+                try {
+                    // ein selbst geöffnetes Anlernen bei Z-Wave JS beenden, solange die Verbindung noch steht
+                    this.inclusionController.stopOnUnload();
+                } catch (e) {
+                    this.log.error(e);
+                }
+            }
+
             if (this.websocketController) {
                 try {
                     await this.websocketController.allTimerClear();
@@ -700,6 +806,11 @@ class zwavews extends core.Adapter {
                 this.log.error(e);
             }
 
+            await this.closeInclusion('adapter stopped');
+            if (this.inclusionController) {
+                this.inclusionController.allTimerClear();
+            }
+
             this.setStateChanged('info.connection', false, true);
             this.setStateChanged('info.zwave_gateway_status', false, true);
         } finally {
@@ -709,6 +820,19 @@ class zwavews extends core.Adapter {
 
 
     async onStateChange(id, state) {
+        // Anlernen: auch bevor alle Knoten angelegt sind (sonst bliebe der Schalter unbestätigt)
+        const inclusion = this.inclusionController;
+        if (state && state.ack === false && inclusion) {
+            if (id === `${this.namespace}.info.inclusion`) {
+                await this.inclusionWrite(() => inclusion.onInclusionWrite(state.val));
+                return;
+            }
+            if (id === `${this.namespace}.info.inclusion_pin`) {
+                await this.inclusionWrite(() => inclusion.onPinWrite(state.val));
+                return;
+            }
+        }
+
         if (!this.allNodesCreated) {
             return;
         }
