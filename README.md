@@ -85,6 +85,9 @@ Activate WS Server Settings in `zwave-js-ui` we use the Home Assistant Settings 
 | `foundAt`, `joinedAt`, `doneAt` | time in ms, 0 = not yet |
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (DutchmanNL) fix "node removed" event (read the fields Z-Wave JS sends): a node that left the network is marked as deleted again, with status `dead`
+
 ### 2.0.1 (2026-12-26)
 * (DutchmanNL) add a security choice for the next inclusion (`info.inclusion_security`: default, S2, S0, unencrypted) and the state of the inclusion and its devices as JSON with fixed values (`info.inclusion_state`)
 

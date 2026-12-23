@@ -456,12 +456,12 @@ class zwavews extends core.Adapter {
                             }
 
                             case 'node removed': {
-                                if (this.config.useEventInDesc) {
-                                    await this.helper.updateDevice(formattedNodeId, {desc: 'Node is Deleted'}, false);
-                                } else {
-                                    await this.helper.updateDevice(formattedNodeId, {name: 'Node is Deleted'}, true);
+                                // Controller-Event (kein nodeId) – node: NodeState, reason: RemoveNodeReason
+                                const removedNodeId = eventTyp.node?.nodeId;
+                                // ersetzt: unter derselben Nummer meldet sich gleich das neue Gerät
+                                if (removedNodeId != null && !constant.nodeReplacedReasons.includes(eventTyp.reason)) {
+                                    await this.markNodeRemoved(removedNodeId);
                                 }
-                                this.log.error(`Delete ${formattedNodeId}`);
                                 break;
                             }
 
@@ -726,6 +726,28 @@ class zwavews extends core.Adapter {
         } finally {
             release();
         }
+    }
+
+    /**
+     * Ein Knoten hat das Z-Wave-Netz verlassen: seine Objekte bleiben, sind aber als gelöscht und
+     * nicht erreichbar gekennzeichnet. Ohne Geräteobjekt geschieht nichts.
+     *
+     * @param {number} nodeId Knotennummer
+     */
+    async markNodeRemoved(nodeId) {
+        const id = String(utils.formatNodeId(nodeId));
+        const helper = this.helper;
+        if (!helper || !(await this.getObjectAsync(id))) {
+            return;
+        }
+        if (this.config.useEventInDesc) {
+            await helper.updateDevice(id, {desc: 'Node is Deleted'}, false);
+        } else {
+            await helper.updateDevice(id, {name: 'Node is Deleted'}, true);
+        }
+        await helper.parse(`${id}.status`, 'dead', this.parseOptions);
+        await helper.parse(`${id}.ready`, false, this.parseOptions);
+        this.log.error(`Delete ${id}`);
     }
 
     /**

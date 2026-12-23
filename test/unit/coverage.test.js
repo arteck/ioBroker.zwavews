@@ -338,7 +338,7 @@ function buildInstance(adapter) {
                             }
 
                             case 'node removed': {
-                                const formattedNodeId = utils.formatNodeId(nodeId);
+                                const formattedNodeId = utils.formatNodeId(eventTyp.node.nodeId);
                                 if (this.config.useEventInDesc) {
                                     await this.helper.updateDevice(formattedNodeId, { desc: 'Node is Deleted' }, false);
                                 } else {
@@ -1678,7 +1678,7 @@ describe('Edge Cases', () => {
     it('node removed with useEventInDesc=true → updateDevice mit desc', async () => {
         inst.config.useEventInDesc = true;
         await inst.messageParse(JSON.stringify({
-            type: 'event', event: { event: 'node removed', nodeId: 5 },
+            type: 'event', event: { source: 'controller', event: 'node removed', node: { nodeId: 5 }, reason: 0 },
         }));
         const call = adapter._helperCalls.find(c => c.method === 'updateDevice');
         assert.ok(call);
@@ -1689,7 +1689,7 @@ describe('Edge Cases', () => {
     it('node removed with useEventInDesc=false → updateDevice mit name', async () => {
         inst.config.useEventInDesc = false;
         await inst.messageParse(JSON.stringify({
-            type: 'event', event: { event: 'node removed', nodeId: 5 },
+            type: 'event', event: { source: 'controller', event: 'node removed', node: { nodeId: 5 }, reason: 0 },
         }));
         const call = adapter._helperCalls.find(c => c.method === 'updateDevice');
         assert.ok(call);

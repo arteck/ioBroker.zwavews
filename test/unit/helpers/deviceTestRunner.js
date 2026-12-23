@@ -191,13 +191,13 @@ function buildMockInstance() {
                             }
 
                             case 'node removed': {
-                                const nodeId = utils.formatNodeId(eventTyp.nodeId);
+                                const nodeId = utils.formatNodeId(eventTyp.node.nodeId);
                                 if (this.config.useEventInDesc) {
                                     await this.helper.updateDevice(nodeId, { desc: 'Node is Deleted' }, false);
                                 } else {
                                     await this.helper.updateDevice(nodeId, { name: 'Node is Deleted' }, true);
                                 }
-                                this.log.error(`Delete ${utils.formatNodeId(eventTyp.nodeId)}`);
+                                this.log.error(`Delete ${nodeId}`);
                                 break;
                             }
 
@@ -473,7 +473,7 @@ function runDeviceTests(jsonFileName, opts = {}) {
 
             it('useEventInDesc=false → updateDevice mit name="Node is Deleted"', async () => {
                 inst.config.useEventInDesc = false;
-                const msg = JSON.stringify({ type: 'event', event: { event: 'node removed', nodeId: nodeData.id } });
+                const msg = JSON.stringify({ type: 'event', event: { source: 'controller', event: 'node removed', node: { nodeId: nodeData.id }, reason: 0 } });
                 await inst.messageParse(msg);
                 const call = inst._helperCalls.find(c => c.method === 'updateDevice');
                 assert.ok(call, 'updateDevice nicht aufgerufen');
@@ -482,14 +482,14 @@ function runDeviceTests(jsonFileName, opts = {}) {
 
             it('useEventInDesc=true → updateDevice mit desc="Node is Deleted"', async () => {
                 inst.config.useEventInDesc = true;
-                const msg = JSON.stringify({ type: 'event', event: { event: 'node removed', nodeId: nodeData.id } });
+                const msg = JSON.stringify({ type: 'event', event: { source: 'controller', event: 'node removed', node: { nodeId: nodeData.id }, reason: 0 } });
                 await inst.messageParse(msg);
                 const call = inst._helperCalls.find(c => c.method === 'updateDevice');
                 assert.strictEqual(call?.arg?.desc, 'Node is Deleted');
             });
 
             it('log.error enthält nodeId', async () => {
-                const msg = JSON.stringify({ type: 'event', event: { event: 'node removed', nodeId: nodeData.id } });
+                const msg = JSON.stringify({ type: 'event', event: { source: 'controller', event: 'node removed', node: { nodeId: nodeData.id }, reason: 0 } });
                 await inst.messageParse(msg);
                 assert.ok(inst._logs.error.some(l => l.includes(nodeId)));
             });
