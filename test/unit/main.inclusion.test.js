@@ -92,6 +92,9 @@ class FakeAdapter {
     setStateChanged(id, val, ack) {
         return this.setStateChangedAsync(id, val, ack);
     }
+    async getObjectAsync() {
+        return null;
+    }
     /** @param {string} id State-ID */
     async getStateAsync(id) {
         await this.waitIfSlow();

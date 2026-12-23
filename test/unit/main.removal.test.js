@@ -197,8 +197,9 @@ function sendEvent(adapter, event) {
 
 /** Nach jedem Test: Timer anhalten und das echte @iobroker/adapter-core zurücksetzen. */
 function cleanUp() {
-    if (current && current.inclusionController) {
+    if (current) {
         current.inclusionController.allTimerClear();
+        current.removalController.allTimerClear();
     }
     current = null;
     delete require.cache[mainPath];
@@ -241,5 +242,172 @@ describe('main.js "node removed"', () => {
         await sendEvent(adapter, { event: 'node removed', node: nodeState(99), reason: 0 });
         assert.deepStrictEqual(Object.keys({ ...adapter.objects, ...adapter.states }).sort(), before);
         assert.deepStrictEqual(adapter.logs.error, []);
+    });
+});
+
+/**
+ * Befehl per sendTo, wie ihn js-controller an den Adapter gibt.
+ *
+ * @param {any}    adapter   Der Adapter
+ * @param {string} command   startRemoval oder stopRemoval
+ * @param {any}    [message] Der Inhalt
+ * @returns {Promise<void>}
+ */
+function sendCommand(adapter, command, message = {}) {
+    return adapter.onMessage({ command, message, from: 'system.adapter.test.0', callback: { id: 5 } });
+}
+
+/**
+ * @param {any}    adapter Der Adapter
+ * @param {FakeWs} ws      Fake-WebsocketController
+ * @param {object} fields  Felder des Ergebnisses zum letzten gesendeten Befehl
+ */
+function sendResult(adapter, ws, fields) {
+    const { messageId } = ws.sent[ws.sent.length - 1];
+    return adapter.messageParse(JSON.stringify({ type: 'result', messageId, ...fields }));
+}
+
+/**
+ * @param {any}    adapter Der Adapter
+ * @param {number} state   InclusionState
+ */
+function zwave(adapter, state) {
+    return sendEvent(adapter, { event: 'inclusion state changed', state });
+}
+
+const removalState = (/** @type {any} */ adapter) => JSON.parse(adapter.states['info.removal_state'].val);
+const under = (/** @type {any} */ adapter, /** @type {string} */ id) =>
+    Object.keys({ ...adapter.objects, ...adapter.states, ...adapter.nodeCache }).filter(k => k === id || k.startsWith(`${id}.`));
+
+/**
+ * Öffnet das Abmelden für Knoten 13.
+ *
+ * @param {any}    adapter Der Adapter
+ * @param {FakeWs} ws      Fake-WebsocketController
+ */
+async function openRemoval(adapter, ws) {
+    await sendCommand(adapter, 'startRemoval', { node: 13, mode: 'button' });
+    await zwave(adapter, 2);
+    await sendResult(adapter, ws, { success: true, result: { success: true } });
+}
+
+describe('main.js startRemoval and stopRemoval', () => {
+    afterEach(cleanUp);
+
+    it('removes a device: answer to the sender, objects, states and caches deleted, not marked before', async () => {
+        const { adapter, ws } = await connectedAdapter();
+        assert.ok(under(adapter, 'nodeID_013').length > 2);
+        await openRemoval(adapter, ws);
+        assert.deepStrictEqual(adapter.answers, [
+            { to: 'system.adapter.test.0', command: 'startRemoval', message: { ok: true }, callback: { id: 5 } },
+        ]);
+        await sendEvent(adapter, { event: 'exclusion stopped' });
+        await sendEvent(adapter, { event: 'node removed', node: nodeState(13), reason: 0 });
+        await zwave(adapter, 0);
+        const { step, end, removedId, removedName } = removalState(adapter);
+        assert.deepStrictEqual([step, end, removedId, removedName], ['idle', 'removed', 'nodeID_013', 'Lamp 13']);
+        assert.deepStrictEqual(under(adapter, 'nodeID_013'), []);
+        assert.deepStrictEqual(Object.keys(adapter.deviceCache).filter(k => k.startsWith('nodeID_013')), []);
+        assert.ok(under(adapter, 'nodeID_007').length > 2, 'the other device is untouched');
+        assert.deepStrictEqual(adapter.logs.error, []);
+    });
+
+    it('a new device with the same number is created completely', async () => {
+        const { adapter, ws } = await connectedAdapter();
+        const before = under(adapter, 'nodeID_013').sort();
+        await openRemoval(adapter, ws);
+        await sendEvent(adapter, { event: 'node removed', node: nodeState(13), reason: 0 });
+        await zwave(adapter, 0);
+        await startState(adapter);
+        assert.deepStrictEqual(under(adapter, 'nodeID_013').sort(), before);
+        assert.strictEqual(adapter.objects.nodeID_013.common.name, 'Lamp 13');
+    });
+
+    it('another device left: kept and marked, its name from before is in the state', async () => {
+        const { adapter, ws } = await connectedAdapter();
+        await openRemoval(adapter, ws);
+        await sendEvent(adapter, { event: 'node removed', node: nodeState(7), reason: 0 });
+        await zwave(adapter, 0);
+        const { end, node, removed, removedName } = removalState(adapter);
+        assert.deepStrictEqual([end, node, removed, removedName], ['other', 13, 7, 'Lamp 7']);
+        assert.strictEqual(adapter.objects.nodeID_007.common.name, 'Node is Deleted');
+        assert.strictEqual(adapter.states['nodeID_007.status'].val, 'dead');
+        assert.strictEqual(adapter.objects.nodeID_013.common.name, 'Lamp 13');
+    });
+
+    it('the marked device is paired again with the same number: created new, without the mark', async () => {
+        const { adapter, ws } = await connectedAdapter();
+        await openRemoval(adapter, ws);
+        await sendEvent(adapter, { event: 'node removed', node: nodeState(7), reason: 0 });
+        await zwave(adapter, 0);
+        adapter.objects['nodeID_007.oldValue'] = { type: 'state', common: {} };
+        await sendEvent(adapter, { event: 'node added', node: { nodeId: 7 }, result: {} });
+        await sendEvent(adapter, { source: 'node', event: 'ready', nodeId: 7, nodeState: nodeState(7) });
+        assert.strictEqual(adapter.objects.nodeID_007.common.name, 'Lamp 7');
+        assert.strictEqual(adapter.states['nodeID_007.ready'].val, true);
+        assert.strictEqual(adapter.objects['nodeID_007.oldValue'], undefined);
+    });
+
+    it('"node added" for a device without the mark keeps its objects', async () => {
+        const { adapter } = await connectedAdapter();
+        const before = under(adapter, 'nodeID_007');
+        await sendEvent(adapter, { event: 'node added', node: { nodeId: 7 }, result: {} });
+        assert.deepStrictEqual(under(adapter, 'nodeID_007'), before);
+    });
+
+    it('a failed node: removed by Z-Wave JS, or kept with the reason', async () => {
+        const { adapter, ws } = await connectedAdapter();
+        await sendCommand(adapter, 'startRemoval', { node: 13, mode: 'gone' });
+        assert.strictEqual(ws.sent[ws.sent.length - 1].command, 'controller.remove_failed_node');
+        await sendResult(adapter, ws, { success: false, zwaveErrorCodeName: 'RemoveFailedNode_NodeOK' });
+        assert.strictEqual(removalState(adapter).end, 'answers');
+        assert.ok(under(adapter, 'nodeID_013').length > 2);
+        await sendCommand(adapter, 'startRemoval', { node: 13, mode: 'gone' });
+        await zwave(adapter, 3);
+        await sendEvent(adapter, { event: 'node removed', node: nodeState(13), reason: 2 });
+        await zwave(adapter, 0);
+        await sendResult(adapter, ws, { success: true, result: {} });
+        assert.strictEqual(removalState(adapter).end, 'removed');
+        assert.deepStrictEqual(under(adapter, 'nodeID_013'), []);
+        assert.deepStrictEqual(adapter.answers.map((/** @type {any} */ a) => a.message), [{ ok: true }, { ok: true }]);
+    });
+
+    it('inclusion and removal refuse each other', async () => {
+        const { adapter, ws } = await connectedAdapter();
+        await openRemoval(adapter, ws);
+        const sentBefore = ws.sent.length;
+        await adapter.onStateChange('zwavews.0.info.inclusion', { val: true, ack: false });
+        assert.strictEqual(ws.sent.length, sentBefore);
+        assert.strictEqual(JSON.parse(adapter.states['info.inclusion_state'].val).endReason, 'busy');
+        await sendCommand(adapter, 'stopRemoval');
+        await zwave(adapter, 0);
+        assert.deepStrictEqual(adapter.answers[1].message, { ok: true });
+        assert.strictEqual(removalState(adapter).end, 'stopped');
+
+        await adapter.onStateChange('zwavews.0.info.inclusion', { val: true, ack: false });
+        assert.strictEqual(ws.sent[ws.sent.length - 1].command, 'controller.begin_inclusion');
+        await sendCommand(adapter, 'startRemoval', { node: 13, mode: 'button' });
+        assert.deepStrictEqual(adapter.answers[2].message, { ok: false, error: 'busy' });
+        assert.strictEqual(ws.sent[ws.sent.length - 1].command, 'controller.begin_inclusion');
+    });
+
+    it('before the adapter is ready: not_connected; without a callback nothing is sent back', async () => {
+        const { adapter } = await connectedAdapter();
+        const removal = adapter.removalController;
+        adapter.removalController = null;
+        await sendCommand(adapter, 'startRemoval', { node: 13, mode: 'button' });
+        assert.deepStrictEqual(adapter.answers.map((/** @type {any} */ a) => a.message), [{ ok: false, error: 'not_connected' }]);
+        adapter.removalController = removal;
+        await adapter.onMessage({ command: 'stopRemoval', message: {}, from: 'system.adapter.test.0' });
+        assert.strictEqual(adapter.answers.length, 1);
+    });
+
+    it('adapter stop: closes the exclusion and writes the end', async () => {
+        const { adapter, ws } = await connectedAdapter();
+        await openRemoval(adapter, ws);
+        await new Promise(resolve => adapter.onUnload(resolve));
+        assert.strictEqual(ws.sent[ws.sent.length - 1].command, 'controller.stop_exclusion');
+        assert.deepStrictEqual([removalState(adapter).step, removalState(adapter).end], ['idle', 'disconnected']);
+        assert.strictEqual(adapter.removalController.timer, null);
     });
 });
