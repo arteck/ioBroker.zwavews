@@ -17,6 +17,9 @@
 
 The `zwavews` adapter connects a [`zwave-js-ui`](https://zwave-js.github.io/zwave-js-ui/#/) to ioBroker and creates corresponding data points for devices, values, and statuses. This allows Z-Wave devices to be conveniently used in visualizations, logic, and automations.
 
+The adapter runs [ioBroker.type-detector](https://github.com/ioBroker/ioBroker.type-detector) on supported value states separately for each Z-Wave endpoint. Detected types are stored on the device object in `native.typeDetector`, with endpoint-specific results in `native.typeDetectorEndpoints`. `native.commandClasses` lists command classes represented by node values without storing those values, so unsupported devices retain a generic description. The metadata is refreshed when the node is initialized or its complete ready information is received; detection depends on the state roles and supported command classes.
+
+
 ### Features
 * **Real-time communication**: Instantly receives updates of device values and statuses via WebSocket.
 * **Auto-Discovery**: Automatically creates and updates the device and state structure in ioBroker from the `zwave-js-ui` nodes.
@@ -41,6 +44,10 @@ Activate WS Server Settings in `zwave-js-ui` we use the Home Assistant Settings 
 <img width="1887" height="479" alt="grafik" src="https://github.com/user-attachments/assets/6ed8cf36-2d91-435f-91d7-86e430bb0c6c" />
 
 ## Changelog
+
+### **WORK IN PROGRESS**
+* (arteck) add typeDetector functions
+
 ### 1.2.1 (2026-12-23)
 * (DutchmanNL) add inclusion of new devices: switch `info.inclusion` (open for 240 seconds, then closes itself; a refused stop is repeated; one the adapter opened is closed at once if it is still open after a lost connection or an adapter restart, end time in `info.inclusion_deadline`), countdown `info.inclusion_timeout`, messages `info.inclusion_message` (opened, closed, security classes, PIN, device joined, interview), S2 PIN via `info.inclusion_pin` (cleared at adapter start); security classes and PIN are answered only for an inclusion the adapter opened
 * (DutchmanNL) fix "node added", "grant security classes" and "validate dsk and enter pin" events (read the fields Z-Wave JS sends); create `info.inclusion_status` and `info.exclusion_status`

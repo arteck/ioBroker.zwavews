@@ -28,6 +28,7 @@ class zwavews extends core.Adapter {
         this.startListening = false;
         this.allNodesCreated = false;
         this.nodeCache = {};
+        this.typeDetectionTimers = {};
         this.inclusionController = null;
 
         this.on('ready', () => {
@@ -293,8 +294,8 @@ class zwavews extends core.Adapter {
                                 if (this.config.showNodeInfoMessage) {
                                     this.log.info(`Node Info Update for ${nodeId}`);
                                 }
-                                this.nodeCache[nodeId] = {nodeData};
                             }
+                            this.nodeCache[nodeId] = {nodeData};
                             await this.helper.createNode(nodeId, nodeData);
                         }
 
@@ -351,6 +352,9 @@ class zwavews extends core.Adapter {
 
                                 const change = eventTyp.event === 'value notification';
                                 await this.helper.parse(parsePath, nodeArg.newValue, this.parseOptions, change);
+                                if (eventTyp.event === 'value updated' || eventTyp.event === 'value added') {
+                                    this.scheduleTypeDetection(formattedNodeId, eventTyp.event, eventTyp.args);
+                                }
 
                                 break;
                             }
@@ -401,6 +405,7 @@ class zwavews extends core.Adapter {
                             case 'alive':
                             case 'dead': {
                                 if (eventTyp.event === 'ready' && eventTyp.nodeState && nodeId) {
+                                    this.nodeCache[formattedNodeId] = {nodeData: eventTyp.nodeState};
                                     await this.helper.createNode(nodeId, eventTyp.nodeState);
                                     break;
                                 }
@@ -502,6 +507,7 @@ class zwavews extends core.Adapter {
                                         }
                                     }
                                 }
+                                this.scheduleTypeDetection(formattedNodeId, 'value removed', eventTyp.args);
                                 break;
 
                             case 'node found':
@@ -671,6 +677,9 @@ class zwavews extends core.Adapter {
                                 } else {
                                     this.log.debug('<zwavews> Metadata updated');
                                 }
+                                if (nodeId) {
+                                    this.scheduleTypeDetection(formattedNodeId, 'metadata updated', eventTyp.args);
+                                }
                                 break;
 
                             case 'node info received':
@@ -778,8 +787,76 @@ class zwavews extends core.Adapter {
         }
     }
 
+    scheduleTypeDetection(nodeId, eventType, args) {
+        if (!nodeId) {
+            return;
+        }
+
+        const cacheEntry = this.nodeCache?.[nodeId];
+        const node = cacheEntry?.nodeData;
+        if (!node) {
+            this.helper?.adapter?.extendObjectAsync(nodeId, { native: { typeDetectorStatus: 'stale' } })
+                .catch(error => this.log.error(`Cannot mark stale type detection for node ${nodeId}: ${error}`));
+            return;
+        }
+        if (node && Array.isArray(node.values)) {
+            const candidates = Array.isArray(args) ? args : [args];
+            const value = candidates.find(candidate =>
+                candidate && typeof candidate === 'object' && Number.isInteger(candidate.commandClass));
+
+            if (value) {
+                const matches = existing => existing.commandClass === value.commandClass &&
+                    existing.endpoint === value.endpoint &&
+                    existing.property === value.property &&
+                    (value.propertyKey === undefined || existing.propertyKey === value.propertyKey);
+
+                if (eventType === 'value removed') {
+                    node.values = node.values.filter(existing => !matches(existing));
+                } else {
+                    const index = node.values.findIndex(existing => matches(existing));
+                    if (index >= 0) {
+                        let updatedValue = {...node.values[index], ...value};
+                        if (eventType === 'metadata updated') {
+                            const metadata = candidates.find(candidate =>
+                                candidate && typeof candidate === 'object' &&
+                                !Number.isInteger(candidate.commandClass) &&
+                                (candidate.type !== undefined || candidate.readable !== undefined ||
+                                    candidate.writeable !== undefined));
+                            if (metadata) {
+                                updatedValue = {
+                                    ...updatedValue,
+                                    metadata: {...(updatedValue.metadata ?? {}), ...metadata},
+                                };
+                            }
+                        }
+                        node.values[index] = updatedValue;
+                    } else {
+                        node.values.push(value);
+                    }
+                }
+            }
+        }
+
+        if (this.typeDetectionTimers[nodeId]) {
+            clearTimeout(this.typeDetectionTimers[nodeId]);
+        }
+        this.typeDetectionTimers[nodeId] = setTimeout(() => {
+            delete this.typeDetectionTimers[nodeId];
+            const cached = this.nodeCache?.[nodeId]?.nodeData;
+            if (!cached || !this.helper) {
+                return;
+            }
+            this.helper.refreshTypeDetection(nodeId, cached).catch(error =>
+                this.log.error(`Cannot refresh type detection for node ${nodeId}: ${error}`));
+        }, 250);
+    }
+
     async onUnload(callback) {
         try {
+            for (const timer of Object.values(this.typeDetectionTimers ?? {})) {
+                clearTimeout(timer);
+            }
+            this.typeDetectionTimers = {};
             if (this.inclusionController) {
                 try {
                     // ein selbst geöffnetes Anlernen bei Z-Wave JS beenden, solange die Verbindung noch steht
