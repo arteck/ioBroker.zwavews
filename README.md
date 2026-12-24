@@ -17,7 +17,11 @@
 
 The `zwavews` adapter connects a [`zwave-js-ui`](https://zwave-js.github.io/zwave-js-ui/#/) to ioBroker and creates corresponding data points for devices, values, and statuses. This allows Z-Wave devices to be conveniently used in visualizations, logic, and automations.
 
-The adapter runs [ioBroker.type-detector](https://github.com/ioBroker/ioBroker.type-detector) on supported value states separately for each Z-Wave endpoint. Detected types are stored on the device object in `native.typeDetector`, with endpoint-specific results in `native.typeDetectorEndpoints`. `native.commandClasses` lists command classes represented by node values without storing those values, so unsupported devices retain a generic description. The metadata is refreshed when the node is initialized or its complete ready information is received; detection depends on the state roles and supported command classes.
+The adapter runs [ioBroker.type-detector](https://github.com/ioBroker/ioBroker.type-detector) on supported value states separately for each Z-Wave endpoint. Detected types are stored on the device object in `native.typeDetector`, with endpoint-specific results in `native.typeDetectorEndpoints`. `native.commandClasses` lists command classes represented by node values without storing those values. Detection is refreshed after node initialization and value-add, value-remove or metadata events. Its status is recorded in `native.typeDetectorStatus`: `ok`, `no-values`, `stale` (incomplete or conflicting information), `read-error`, or `error`. Stale or failed results must not be assumed current.
+
+Existing state roles are not changed by detection; a known role can be inferred temporarily for detection when a state has the generic `state` role. New states receive roles derived from the available metadata. A previously created `button.stop.blind` role on a `restorePrevious` value is incorrect and is logged as a warning, but is not changed automatically. Classification is heuristic: in particular, shutter direction and level scaling require device-specific verification.
+
+New value states are writable only when the device metadata permits it; an explicitly read-only value supported by type detection also corrects an existing matching state's write permission without changing its role. Metadata arriving after an incomplete value event fills the initial state properties only if they have not been edited. Conflicting stored metadata is retained and marks detection as stale.
 
 
 ### Features

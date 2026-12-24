@@ -11,6 +11,11 @@ const {WebsocketController} = require('./lib/websocketController');
 const {Helper} = require('./lib/helper');
 const {InclusionController} = require('./lib/inclusionController');
 
+const VALUE_METADATA_FIELDS = [
+    'type', 'readable', 'writeable', 'unit', 'min', 'max', 'default', 'label',
+    'description', 'states', 'stateful', 'stateless', 'list', 'step', 'ccSpecific',
+];
+
 class zwavews extends core.Adapter {
     constructor(options) {
         super({
@@ -222,6 +227,10 @@ class zwavews extends core.Adapter {
             await this.statesController.setAllAvailableToFalse();
             this.startListening = false;
             this.allNodesCreated = false;
+            for (const timer of Object.values(this.typeDetectionTimers)) {
+                clearTimeout(timer);
+            }
+            this.typeDetectionTimers = {};
             Object.keys(this.deviceCache).forEach(k => delete this.deviceCache[k]);
             Object.keys(this.nodeCache).forEach(k => delete this.nodeCache[k]);
             this.log.info('Websocket connection closed. Attempting to reconnect...');
@@ -320,7 +329,7 @@ class zwavews extends core.Adapter {
                         const eventTyp = messageObj.event;
                         const nodeId = eventTyp.nodeId; // undefined für Controller/Driver-Events
                         // Zentral berechnet – nodeId kann bei Controller/Driver-Events undefined sein
-                        const formattedNodeId = nodeId != null ? utils.formatNodeId(nodeId) : null;
+                        const formattedNodeId = nodeId != null ? String(utils.formatNodeId(nodeId)) : null;
 
                         await this.inclusionEvent(eventTyp);
 
@@ -340,6 +349,9 @@ class zwavews extends core.Adapter {
                                 if (skip) {
                                     // z.B. Meter mit UNKNOWN propertyKeyName
                                     this.log.warn(`<zwavews> Node ${nodeId}: Unknown propertyKeyName "${nodeArg.propertyKeyName}" for ${nodeArg.commandClassName}.${nodeArg.propertyName}`);
+                                    if (eventTyp.event === 'value added') {
+                                        this.scheduleTypeDetection(formattedNodeId, eventTyp.event, nodeArg);
+                                    }
                                     break;
                                 }
 
@@ -351,8 +363,21 @@ class zwavews extends core.Adapter {
                                 this.log.debug(`${parsePath} ->> ${nodeArg.newValue}`);
 
                                 const change = eventTyp.event === 'value notification';
+                                if (eventTyp.event === 'value added' && formattedNodeId !== null && this.helper &&
+                                    this.nodeCache[formattedNodeId]?.nodeData) {
+                                    try {
+                                        await this.helper.createDetectionValue(
+                                            formattedNodeId, this.nodeCache[formattedNodeId].nodeData, nodeArg,
+                                        );
+                                    } catch (error) {
+                                        await this.extendObjectAsync(formattedNodeId, {
+                                            native: { typeDetectorStatus: 'error' },
+                                        });
+                                        throw error;
+                                    }
+                                }
                                 await this.helper.parse(parsePath, nodeArg.newValue, this.parseOptions, change);
-                                if (eventTyp.event === 'value updated' || eventTyp.event === 'value added') {
+                                if (eventTyp.event === 'value added') {
                                     this.scheduleTypeDetection(formattedNodeId, eventTyp.event, eventTyp.args);
                                 }
 
@@ -463,52 +488,38 @@ class zwavews extends core.Adapter {
                                 }
                                 break;
 
-                            case 'value removed':
-                                if (eventTyp.args && eventTyp.args.length >= 2) {
-                                    const valueArgs = eventTyp.args[1];
-                                    if (valueArgs) {
-                                        const commandClassName = valueArgs.commandClassName || valueArgs.commandClass;
-
-                                        if (commandClassName?.toLowerCase() === 'meter') {
-                                            // Meter: propertyKeyName_commandClass_endpoint_propertyKey
-                                            if (valueArgs.propertyKeyName && typeof valueArgs.propertyKeyName === 'string' && valueArgs.propertyKeyName.includes('UNKNOWN')) {
-                                                this.log.warn(`<zwavews> Node ${nodeId}: Unknown propertyKeyName "${valueArgs.propertyKeyName}" for value removed, skipping delete`);
-                                                break;
-                                            }
-
-                                            const meterParts = [];
-                                            if (valueArgs.propertyKeyName != null && valueArgs.propertyKeyName !== '') {
-                                                meterParts.push(valueArgs.propertyKeyName);
-                                            } else if (valueArgs.propertyName != null && valueArgs.propertyName !== '') {
-                                                meterParts.push(valueArgs.propertyName);
-                                            }
-                                            meterParts.push(valueArgs.commandClass);
-                                            if (valueArgs.endpoint != null && valueArgs.endpoint > 0) {
-                                                meterParts.push(valueArgs.endpoint);
-                                            }
-                                            if (valueArgs.propertyKey != null && valueArgs.propertyKey !== '') {
-                                                meterParts.push(valueArgs.propertyKey);
-                                            }
-
-                                            let parsePath = `${formattedNodeId}.Meter.${meterParts.join('_')}`;
-                                            parsePath = utils.deleteLastDot(utils.formatObject(parsePath));
-
-                                            this.log.info(`<zwavews> Node ${formattedNodeId} value removed: ${parsePath}`);
-                                            this.statesController.deleteState(parsePath);
+                            case 'value removed': {
+                                const valueArgs = Array.isArray(eventTyp.args)
+                                    ? eventTyp.args.find(arg => arg && Number.isInteger(arg.commandClass) && arg.property !== undefined)
+                                    : eventTyp.args;
+                                if (valueArgs && formattedNodeId !== null && this.helper && this.statesController) {
+                                    const detectionPaths = await this.helper.findDetectionValuePaths(formattedNodeId, valueArgs);
+                                    if (detectionPaths) {
+                                        if (detectionPaths.length === 1) {
+                                            const path = detectionPaths[0];
+                                            this.log.info(`<zwavews> Node ${formattedNodeId} value removed: ${path}`);
+                                            await this.statesController.deleteState(path);
+                                            delete this.helper.alreadyCreatedObjects[path];
                                         } else {
-                                            const propertyName = valueArgs.property;
-                                            const propertyKeyName = valueArgs.propertyKey;
-                                            let parsePath = `${formattedNodeId}.${commandClassName}.${propertyName}`;
-                                            if (propertyKeyName != null) {
-                                                parsePath += `.${propertyKeyName}`;
+                                            this.log.warn(`<zwavews> Node ${formattedNodeId}: cannot uniquely identify removed value`);
+                                            if (this.nodeCache[formattedNodeId]) {
+                                                this.nodeCache[formattedNodeId].typeDetectionStale = true;
                                             }
-                                            this.log.info(`<zwavews> Node ${formattedNodeId} value removed: ${parsePath}`);
-                                            this.statesController.deleteState(parsePath);
                                         }
+                                    } else if (valueArgs.property !== undefined &&
+                                        (valueArgs.commandClassName || Number.isInteger(valueArgs.commandClass))) {
+                                        const commandClassName = valueArgs.commandClassName || valueArgs.commandClass;
+                                        let parsePath = `${formattedNodeId}.${commandClassName}.${valueArgs.property}`;
+                                        if (valueArgs.propertyKey != null) {
+                                            parsePath += `.${valueArgs.propertyKey}`;
+                                        }
+                                        this.log.info(`<zwavews> Node ${formattedNodeId} value removed: ${parsePath}`);
+                                        await this.statesController.deleteState(parsePath);
                                     }
                                 }
                                 this.scheduleTypeDetection(formattedNodeId, 'value removed', eventTyp.args);
                                 break;
+                            }
 
                             case 'node found':
                                 // Controller-Event (kein nodeId)
@@ -802,39 +813,65 @@ class zwavews extends core.Adapter {
         if (node && Array.isArray(node.values)) {
             const candidates = Array.isArray(args) ? args : [args];
             const value = candidates.find(candidate =>
-                candidate && typeof candidate === 'object' && Number.isInteger(candidate.commandClass));
+                candidate && typeof candidate === 'object' && Number.isInteger(candidate.commandClass) &&
+                candidate.property !== undefined);
 
             if (value) {
                 const matches = existing => existing.commandClass === value.commandClass &&
-                    existing.endpoint === value.endpoint &&
+                    (existing.endpoint ?? 0) === (value.endpoint ?? 0) &&
                     existing.property === value.property &&
-                    (value.propertyKey === undefined || existing.propertyKey === value.propertyKey);
+                    existing.propertyKey === value.propertyKey;
 
                 if (eventType === 'value removed') {
+                    if (!node.values.some(matches)) {
+                        cacheEntry.typeDetectionStale = true;
+                    }
                     node.values = node.values.filter(existing => !matches(existing));
                 } else {
                     const index = node.values.findIndex(existing => matches(existing));
                     if (index >= 0) {
-                        let updatedValue = {...node.values[index], ...value};
+                        const updatedValue = {...node.values[index], ...value};
+                        const metadataFrom = candidate => Object.fromEntries(VALUE_METADATA_FIELDS
+                            .filter(key => Object.hasOwn(candidate, key))
+                            .map(key => [key, candidate[key]]));
+                        const topLevelMetadata = metadataFrom(value);
+                        let separateMetadata = {};
                         if (eventType === 'metadata updated') {
                             const metadata = candidates.find(candidate =>
                                 candidate && typeof candidate === 'object' &&
                                 !Number.isInteger(candidate.commandClass) &&
-                                (candidate.type !== undefined || candidate.readable !== undefined ||
-                                    candidate.writeable !== undefined));
+                                VALUE_METADATA_FIELDS.some(key =>
+                                    Object.hasOwn(candidate, key) ||
+                                    (candidate.metadata && Object.hasOwn(candidate.metadata, key))));
                             if (metadata) {
-                                updatedValue = {
-                                    ...updatedValue,
-                                    metadata: {...(updatedValue.metadata ?? {}), ...metadata},
-                                };
+                                separateMetadata = { ...metadataFrom(metadata), ...metadata.metadata };
+                            }
+                            if (!Object.keys(topLevelMetadata).length &&
+                                !Object.keys(value.metadata ?? {}).length && !Object.keys(separateMetadata).length) {
+                                cacheEntry.typeDetectionStale = true;
                             }
                         }
+                        if (node.values[index].metadata || value.metadata ||
+                            Object.keys(topLevelMetadata).length || Object.keys(separateMetadata).length) {
+                            updatedValue.metadata = {
+                                ...(node.values[index].metadata ?? {}),
+                                ...topLevelMetadata,
+                                ...value.metadata,
+                                ...separateMetadata,
+                            };
+                        }
                         node.values[index] = updatedValue;
-                    } else {
+                    } else if (eventType === 'value added') {
                         node.values.push(value);
+                    } else {
+                        cacheEntry.typeDetectionStale = true;
                     }
                 }
+            } else {
+                cacheEntry.typeDetectionStale = true;
             }
+        } else {
+            cacheEntry.typeDetectionStale = true;
         }
 
         if (this.typeDetectionTimers[nodeId]) {
@@ -842,11 +879,17 @@ class zwavews extends core.Adapter {
         }
         this.typeDetectionTimers[nodeId] = setTimeout(() => {
             delete this.typeDetectionTimers[nodeId];
-            const cached = this.nodeCache?.[nodeId]?.nodeData;
-            if (!cached || !this.helper) {
-                return;
-            }
-            this.helper.refreshTypeDetection(nodeId, cached).catch(error =>
+            this.runSerialized(async () => {
+                const entry = this.nodeCache?.[nodeId];
+                if (!entry?.nodeData || !this.helper) {
+                    return;
+                }
+                if (entry.typeDetectionStale) {
+                    await this.extendObjectAsync(nodeId, { native: { typeDetectorStatus: 'stale' } });
+                    return;
+                }
+                await this.helper.refreshTypeDetection(nodeId, entry.nodeData);
+            }).catch(error =>
                 this.log.error(`Cannot refresh type detection for node ${nodeId}: ${error}`));
         }, 250);
     }
@@ -928,7 +971,6 @@ class zwavews extends core.Adapter {
                         return;
                     }
                     const nodeId = Number(m[1]);
-
                     const message = {
                         messageId: utils.genMessageId(),
                         command: 'node.refresh_info',
@@ -956,6 +998,10 @@ class zwavews extends core.Adapter {
 
             const obj = await this.getObjectAsync(id);
             if (obj) {
+                if (obj.common?.write === false) {
+                    this.log.warn(`<zwavews> Refusing write to read-only state ${id}`);
+                    return;
+                }
                 const nativeObj = obj.native || {};
 
                 const m = id.match(/nodeID_0*(\d+)/i);
@@ -964,6 +1010,17 @@ class zwavews extends core.Adapter {
                     return;
                 }
                 const nodeId = Number(m[1]);
+                const valueId = nativeObj.valueId;
+                const cachedValue = valueId
+                    ? this.nodeCache?.[String(utils.formatNodeId(nodeId))]?.nodeData?.values?.find(value =>
+                        value.commandClass === valueId.commandClass &&
+                        (value.endpoint ?? 0) === (valueId.endpoint ?? 0) &&
+                        value.property === valueId.property && value.propertyKey === valueId.propertyKey)
+                    : undefined;
+                if (cachedValue && (cachedValue.metadata?.writeable ?? cachedValue.writeable) !== true) {
+                    this.log.warn(`<zwavews> Refusing write to state ${id} without writable device metadata`);
+                    return;
+                }
 
                 const message = {
                     messageId: utils.genMessageId(),
