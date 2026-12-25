@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "zwavews",
-    "version": "1.2.1",
+    "version": "2.0.0",
     "news": {
+      "2.0.0": {
+        "en": "add typeDetector functions",
+        "de": "Fügt TypeDetector-Funktionen hinzu",
+        "ru": "добавить функции TypeDetector",
+        "pt": "adicionar funções TypeDetector",
+        "nl": "TypeDetector-functies toevoegen",
+        "fr": "ajouter des fonctions TypeDetector",
+        "it": "aggiungere TypeDetector",
+        "es": "añadir funciones TypeDetector",
+        "pl": "dodaj funkcje TypeDetector",
+        "uk": "додати функції TypeDetector",
+        "zh-cn": "添加类型探测器函数"
+      },
       "1.2.1": {
         "en": "add inclusion of new devices: switch `info.inclusion` (open for 240 seconds, then closes itself; a refused stop is repeated; one the adapter opened is closed at once if it is still open after a lost connection or an adapter restart, end time in `info.inclusion_deadline`), countdown `info.inclusion_timeout`, messages `info.inclusion_message` (opened, closed, security classes, PIN, device joined, interview), S2 PIN via `info.inclusion_pin` (cleared at adapter start); security classes and PIN are answered only for an inclusion the adapter opened\nfix \"node added\", \"grant security classes\" and \"validate dsk and enter pin\" events (read the fields Z-Wave JS sends); create `info.inclusion_status` and `info.exclusion_status`\nfix: a reconnect to Z-Wave JS no longer fakes key presses or scene events: stateless values (metadata `stateful: false`: Central Scene keys, Scene Activation, the Basic and Multilevel Switch event) are created but no longer written with their fallback (0 = KeyPressed, scene 1); only a value notification writes them",
         "de": "Aufnahme neuer Geräte hinzufügen: Schalter `info.inclusion` (240 Sekunden lang geöffnet, dann wieder geschlossen; ein geöffneter Adapter wird sofort geschlossen, wenn er nach Verbindungsverlust oder Adapter-Neustart noch geöffnet ist, Endzeit in `info.inclusion_deadline`), Countdown `info.inclusion_timeout`, Nachrichten `info.inclusion_message` (geöffnet, geschlossen, Sicherheit Klassen, PIN, Gerät angeschlossen, Interview), S2-PIN über `info.inclusion_pin` (beim Adapterstart gelöscht); Sicherheitsklassen und PIN gelten nur für Inclusions, die der Adapter geöffnet hat\ndie Ereignisse „Node added“, „Grant Security Classes“ und „validate dsk and enter pin“ korrigieren (die Felder lesen, die Z-Wave JS sendet); `info.inclusion_status` und `info.exclusion_status` erstellen\nFix: Ein erneutes Verbinden mit Z-Wave JS fälscht keine Tastendruck oder Szenenereignisse mehr vor: Zustandslose Werte (Metadaten `Stateful: false`: Central Scene, Scene Activation, Basic und Multilevel Switch) werden erzeugt, aber nicht mehr mit Fallback (0 = KeyPressed, Szene 1); nur eine Wertmeldung schreibt sie",
@@ -80,19 +93,6 @@
         "pl": "napraw wiadomości powiadomień (sprawdź swoje skrypty)",
         "uk": "виправити сповіщення (перевірити скрипти)",
         "zh-cn": "修复通知消息（检查您的脚本）"
-      },
-      "1.0.1": {
-        "en": "fix bulb set color\nadd delete null states button into adapter settings",
-        "de": "Glühbirne reparieren, Farbe einstellen\nFüge eine Schaltfläche zum Löschen von Nullzuständen in die Adaptereinstellungen ein.",
-        "ru": "исправить цвет комплекта лампочек\nДобавить кнопку удаления нулевых состояний в настройки адаптера.",
-        "pt": "consertar lâmpada de ajuste de cor\nAdicionar botão para excluir estados nulos nas configurações do adaptador",
-        "nl": "vaste lamp set kleur\nVoeg een knop 'Null-statussen verwijderen' toe aan de adapterinstellingen.",
-        "fr": "couleur de l'ampoule fixe\nAjouter un bouton de suppression des états nuls dans les paramètres de l'adaptateur",
-        "it": "set di lampadine fisse a colori\nAggiungi il pulsante \"Elimina stati nulli\" alle impostazioni dell'adattatore.",
-        "es": "color del conjunto de bombillas fijo\nagregar botón para eliminar estados nulos en la configuración del adaptador",
-        "pl": "naprawa zestawu żarówek w kolorze\ndodaj przycisk usuwania stanów zerowych do ustawień adaptera",
-        "uk": "виправити колір набору лампочок\nдодати кнопку видалення нульових станів у налаштування адаптера",
-        "zh-cn": "固定灯泡设置颜色\n在适配器设置中添加删除空状态按钮"
       }
     },
     "titleLang": {

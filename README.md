@@ -48,8 +48,7 @@ Activate WS Server Settings in `zwave-js-ui` we use the Home Assistant Settings 
 <img width="1887" height="479" alt="grafik" src="https://github.com/user-attachments/assets/6ed8cf36-2d91-435f-91d7-86e430bb0c6c" />
 
 ## Changelog
-
-### **WORK IN PROGRESS**
+### 2.0.0 (2026-12-25)
 * (arteck) add typeDetector functions
 
 ### 1.2.1 (2026-12-23)
@@ -70,9 +69,6 @@ Activate WS Server Settings in `zwave-js-ui` we use the Home Assistant Settings 
 * (arteck) reconnect optimization
 * (arteck) notification handling
 * (arteck) fix energy values
-
-### 1.0.3 (2026-07-15)
-* (arteck) fix thermostat set point
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
