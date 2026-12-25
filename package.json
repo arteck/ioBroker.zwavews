@@ -1,6 +1,6 @@
 {
   "name": "iobroker.zwavews",
-  "version": "1.2.1",
+  "version": "2.0.0",
   "description": "zwavews adapter for ioBroker",
   "author": {
     "name": "Arthur Rupp",
@@ -28,6 +28,7 @@
     "@iobroker/adapter-core": "^3.4.3",
     "@iobroker/dm-utils": "^3.2.2",
     "@iobroker/plugin-docker": "^1.4.0",
+    "@iobroker/type-detector": "^6.3.1",
     "humanize-duration": "^3.35.1",
     "ws": "^8.23.2"
   },

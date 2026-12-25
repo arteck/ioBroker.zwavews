@@ -13,6 +13,9 @@ function createMockAdapter() {
     const logs = { info: [], warn: [], error: [], debug: [] };
 
     return {
+        namespace: 'zwavews.0',
+        name: 'zwavews',
+        instance: 0,
         log: {
             info:  (msg) => logs.info.push(msg),
             warn:  (msg) => logs.warn.push(msg),
@@ -31,6 +34,26 @@ function createMockAdapter() {
         },
         async getObjectAsync(id) {
             return createdObjects[id] ?? null;
+        },
+        async extendObjectAsync(id, obj) {
+            const existing = createdObjects[id] ?? {};
+            createdObjects[id] = {
+                ...existing,
+                ...obj,
+                common: { ...existing.common, ...obj.common },
+                native: { ...existing.native, ...obj.native },
+            };
+        },
+        async getForeignObjectsAsync(pattern) {
+            const prefix = pattern.slice(0, -1);
+            return Object.fromEntries(
+                Object.entries(createdObjects)
+                    .filter(([id, object]) => `${this.namespace}.${id}`.startsWith(prefix) && object.type === 'state')
+                    .map(([id, object]) => {
+                        const fullId = `${this.namespace}.${id}`;
+                        return [fullId, { ...object, _id: fullId }];
+                    }),
+            );
         },
         async setStateAsync(id, val, ack) {
             states[id] = { val, ack };

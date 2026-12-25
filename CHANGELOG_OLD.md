@@ -1,4 +1,7 @@
 # Older changes
+## 1.0.3 (2026-07-15)
+* (arteck) fix thermostat set point
+
 ## 1.0.2 (2026-07-15)
 * (arteck) fix notification messages (check you scripts)
 

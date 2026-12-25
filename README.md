@@ -17,6 +17,13 @@
 
 The `zwavews` adapter connects a [`zwave-js-ui`](https://zwave-js.github.io/zwave-js-ui/#/) to ioBroker and creates corresponding data points for devices, values, and statuses. This allows Z-Wave devices to be conveniently used in visualizations, logic, and automations.
 
+The adapter runs [ioBroker.type-detector](https://github.com/ioBroker/ioBroker.type-detector) on supported value states separately for each Z-Wave endpoint. Detected types are stored on the device object in `native.typeDetector`, with endpoint-specific results in `native.typeDetectorEndpoints`. `native.commandClasses` lists command classes represented by node values without storing those values. Detection is refreshed after node initialization and value-add, value-remove or metadata events. Its status is recorded in `native.typeDetectorStatus`: `ok`, `no-values`, `stale` (incomplete or conflicting information), `read-error`, or `error`. Stale or failed results must not be assumed current.
+
+Existing state roles are not changed by detection; a known role can be inferred temporarily for detection when a state has the generic `state` role. New states receive roles derived from the available metadata. A previously created `button.stop.blind` role on a `restorePrevious` value is incorrect and is logged as a warning, but is not changed automatically. Classification is heuristic: in particular, shutter direction and level scaling require device-specific verification.
+
+New value states are writable only when the device metadata permits it; an explicitly read-only value supported by type detection also corrects an existing matching state's write permission without changing its role. Metadata arriving after an incomplete value event fills the initial state properties only if they have not been edited. Conflicting stored metadata is retained and marks detection as stale.
+
+
 ### Features
 * **Real-time communication**: Instantly receives updates of device values and statuses via WebSocket.
 * **Auto-Discovery**: Automatically creates and updates the device and state structure in ioBroker from the `zwave-js-ui` nodes.
@@ -81,6 +88,9 @@ Activate WS Server Settings in `zwave-js-ui` we use the Home Assistant Settings 
 ### **WORK IN PROGRESS**
 * (DutchmanNL) add a security choice for the next inclusion (`info.inclusion_security`: default, S2, S0, unencrypted) and the state of the inclusion and its devices as JSON with fixed values (`info.inclusion_state`)
 
+### 2.0.0 (2026-12-25)
+* (arteck) add typeDetector functions
+
 ### 1.2.1 (2026-12-23)
 * (DutchmanNL) add inclusion of new devices: switch `info.inclusion` (open for 240 seconds, then closes itself; a refused stop is repeated; one the adapter opened is closed at once if it is still open after a lost connection or an adapter restart, end time in `info.inclusion_deadline`), countdown `info.inclusion_timeout`, messages `info.inclusion_message` (opened, closed, security classes, PIN, device joined, interview), S2 PIN via `info.inclusion_pin` (cleared at adapter start); security classes and PIN are answered only for an inclusion the adapter opened
 * (DutchmanNL) fix "node added", "grant security classes" and "validate dsk and enter pin" events (read the fields Z-Wave JS sends); create `info.inclusion_status` and `info.exclusion_status`
@@ -99,9 +109,6 @@ Activate WS Server Settings in `zwave-js-ui` we use the Home Assistant Settings 
 * (arteck) reconnect optimization
 * (arteck) notification handling
 * (arteck) fix energy values
-
-### 1.0.3 (2026-07-15)
-* (arteck) fix thermostat set point
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
