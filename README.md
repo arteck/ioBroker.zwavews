@@ -85,7 +85,7 @@ Activate WS Server Settings in `zwave-js-ui` we use the Home Assistant Settings 
 | `foundAt`, `joinedAt`, `doneAt` | time in ms, 0 = not yet |
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 2.0.1 (2026-12-26)
 * (DutchmanNL) add a security choice for the next inclusion (`info.inclusion_security`: default, S2, S0, unencrypted) and the state of the inclusion and its devices as JSON with fixed values (`info.inclusion_state`)
 
 ### 2.0.0 (2026-12-25)
@@ -104,11 +104,6 @@ Activate WS Server Settings in `zwave-js-ui` we use the Home Assistant Settings 
 * (arteck) fix reconnect ws
 * (arteck) add re-interview button
 * (arteck) fix admin
-
-### 1.0.4 (2026-07-23)
-* (arteck) reconnect optimization
-* (arteck) notification handling
-* (arteck) fix energy values
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

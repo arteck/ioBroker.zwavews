@@ -164,7 +164,7 @@
           "lg": 5,
           "xl": 4,
           "hidden": "data.wsTokenEnabled != true || data.connectionType != 'ws'"
-        },       
+        },
         "spacer02": {
           "type": "staticText",
           "text": "",
@@ -310,7 +310,7 @@
         "_deleteNullStatesResult": {
           "type": "staticText",
           "text": "",
-           "xs": 12,
+          "xs": 12,
           "sm": 6,
           "md": 4,
           "lg": 3,

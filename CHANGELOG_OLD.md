@@ -1,4 +1,9 @@
 # Older changes
+## 1.0.4 (2026-07-23)
+* (arteck) reconnect optimization
+* (arteck) notification handling
+* (arteck) fix energy values
+
 ## 1.0.3 (2026-07-15)
 * (arteck) fix thermostat set point
 

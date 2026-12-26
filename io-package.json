@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "zwavews",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "news": {
+      "2.0.1": {
+        "en": "add a security choice for the next inclusion (`info.inclusion_security`: default, S2, S0, unencrypted) and the state of the inclusion and its devices as JSON with fixed values (`info.inclusion_state`)",
+        "de": "eine Sicherheitsoption für die nächste Aufnahme hinzufügen (`info.inclusion_security`: default, S2, S0, unverschlüsselt) und den Status der Inclusion und ihrer Geräte als JSON mit festen Werten (`info.inclusion_state`)",
+        "ru": "добавьте вариант безопасности для следующего включения (`info.inclusion_security`: по умолчанию, S2, S0, в незашифрованном виде) и состояние включения и его устройств в формате JSON с фиксированными значениями (`info.inclusion_state`)",
+        "pt": "adicione uma opção de segurança para a próxima inclusão (`info.inclusion_security`: default, S2, S0, unencrypted) e o estado da inclusão e seus dispositivos como JSON com valores fixos",
+        "nl": "voeg een beveiligingskeuze toe voor de volgende opname (`info.inclusion_security`: standaard, S2, S0, onversleuteld) en de status van de opname en de bijbehorende apparaten als JSON met vaste waarden (`info.inclusion_state`)",
+        "fr": "ajouter un choix de sécurité pour la prochaine inclusion (`info.inclusion_security` : default, S2, S0, unencrypted) et l'état de l'inclusion et de ses appareils au format JSON à valeurs fixes (`info.inclusion_state`)",
+        "it": "aggiungere un'opzione di sicurezza per la prossima inclusione (`info.inclusion_security`: default, S2, S0, unencrypted) e lo stato dell'inclusione e dei suoi dispositivi come JSON con valori fissi",
+        "es": "añadir una opción de seguridad para la siguiente inclusión (`info.inclusion_security`: default, S2, S0, sin cifrar) y el estado de la inclusión y sus dispositivos como JSON con valores fijos (`info.inclusion_state`)",
+        "pl": "dodaj wybór zabezpieczeń dla następnego włączenia (`info.inclusion_security`: domyślnie, S2, S0, niezaszyfrowany) oraz stan włączenia i jego urządzenia jako JSON ze stałymi wartościami (`info.inclusion_state`)",
+        "uk": "додати вибір безпеки для наступного включення (`info.inclusion_security`: default, S2, S0, незашифрований) та стан включення та його пристроїв у вигляді JSON з фіксованими значеннями (`info.inclusion_state`)",
+        "zh-cn": "为下一次包含添加安全选项（`info.inclusion_security`：默认，S2，S0，未加密），并将包含内容及其设备的状态作为具有固定值的 JSON（`info.inclusion_state`）"
+      },
       "2.0.0": {
         "en": "add typeDetector functions",
         "de": "Fügt TypeDetector-Funktionen hinzu",
@@ -80,19 +93,6 @@
         "pl": "naprawa termostatu",
         "uk": "виправити уставку термостата",
         "zh-cn": "固定恒温器设定点"
-      },
-      "1.0.2": {
-        "en": "fix notification messages (check you scripts)",
-        "de": "Benachrichtigungsmeldungen korrigieren (Skripte prüfen)",
-        "ru": "Исправьте сообщения уведомлений (проверьте свои скрипты).",
-        "pt": "Corrigir mensagens de notificação (verifique seus scripts)",
-        "nl": "Corrigeer de notificatieberichten (controleer je scripts).",
-        "fr": "Corriger les messages de notification (vérifiez vos scripts)",
-        "it": "Correggi i messaggi di notifica (controlla i tuoi script)",
-        "es": "Corrige los mensajes de notificación (revisa tus scripts)",
-        "pl": "napraw wiadomości powiadomień (sprawdź swoje skrypty)",
-        "uk": "виправити сповіщення (перевірити скрипти)",
-        "zh-cn": "修复通知消息（检查您的脚本）"
       }
     },
     "titleLang": {
