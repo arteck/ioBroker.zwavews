@@ -469,6 +469,32 @@
       "native": {}
     },
     {
+      "_id": "info.removal_state",
+      "type": "state",
+      "common": {
+        "name": "Removal: state of the last or running removal of a device as JSON with fixed values (see README)",
+        "type": "string",
+        "role": "json",
+        "read": true,
+        "write": false,
+        "def": "{\"v\":1,\"step\":\"idle\",\"node\":0,\"mode\":\"button\",\"startedAt\":0,\"endsAt\":0,\"end\":\"none\",\"removed\":0,\"removedId\":\"\",\"removedName\":\"\"}"
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.removal_deadline",
+      "type": "state",
+      "common": {
+        "name": "Removal: end of the exclusion this adapter opened (0 = none)",
+        "type": "number",
+        "role": "value.time",
+        "read": true,
+        "write": false,
+        "def": 0
+      },
+      "native": {}
+    },
+    {
       "_id": "info.inclusion_status",
       "type": "state",
       "common": {

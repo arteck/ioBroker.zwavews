@@ -10,6 +10,7 @@ const {StatesController} = require('./lib/statesController');
 const {WebsocketController} = require('./lib/websocketController');
 const {Helper} = require('./lib/helper');
 const {InclusionController} = require('./lib/inclusionController');
+const {RemovalController, RemovalRequest} = require('./lib/removalController');
 
 const VALUE_METADATA_FIELDS = [
     'type', 'readable', 'writeable', 'unit', 'min', 'max', 'default', 'label',
@@ -35,6 +36,7 @@ class zwavews extends core.Adapter {
         this.nodeCache = {};
         this.typeDetectionTimers = {};
         this.inclusionController = null;
+        this.removalController = null;
 
         this.on('ready', () => {
             this.onReady().catch((e) => this.log.error(`onReady error: ${e}`));
@@ -66,6 +68,9 @@ class zwavews extends core.Adapter {
         await this.inclusionController.status.restore();
         // Ein beim letzten Lauf offenes Anlernen gilt bis zum Startzustand von Z-Wave JS als geschlossen
         await this.closeInclusion('adapter restarted');
+        this.removalController = new RemovalController(this);
+        await this.removalController.restore();
+        await this.closeRemoval();
         this.subscribeStates('info.inclusion');
         this.subscribeStates('info.inclusion_pin');
         this.subscribeStates('info.inclusion_security');
@@ -89,6 +94,23 @@ class zwavews extends core.Adapter {
 
     async onMessage(obj) {
         if (!obj || !obj.command) {
+            return;
+        }
+
+        if (obj.command === 'startRemoval' || obj.command === 'stopRemoval') {
+            const removal = this.removalController;
+            const request = new RemovalRequest(answer => {
+                if (obj.callback) {
+                    this.sendTo(obj.from, obj.command, answer, obj.callback);
+                }
+            });
+            if (!removal) {
+                request.reply('not_connected');
+                return;
+            }
+            await this.removalRun(() =>
+                obj.command === 'startRemoval' ? removal.start(obj.message, request) : removal.stop(request),
+            );
             return;
         }
 
@@ -226,6 +248,7 @@ class zwavews extends core.Adapter {
         wsClient.on('close', async () => {
             this.setStateChanged('info.connection', false, true);
             await this.closeInclusion('connection to Z-Wave JS lost');
+            await this.closeRemoval();
             await this.statesController.setAllAvailableToFalse();
             this.startListening = false;
             this.allNodesCreated = false;
@@ -270,6 +293,10 @@ class zwavews extends core.Adapter {
                             break;
                         }
 
+                        if (this.removalController && await this.removalController.onResult(messageObj)) {
+                            break;
+                        }
+
                         if (messageObj.result?.success === true) {
                             this.setStateChanged('info.debugmessages', JSON.stringify(messageObj), true);
                             break;
@@ -290,6 +317,9 @@ class zwavews extends core.Adapter {
 
                         if (this.inclusionController) {
                             await this.inclusionController.onStartState(messageObj.result.state);
+                        }
+                        if (this.removalController) {
+                            await this.removalController.onStartState(messageObj.result.state);
                         }
 
                         const {nodes: allNodes} = messageObj.result.state;
@@ -337,6 +367,7 @@ class zwavews extends core.Adapter {
                         const formattedNodeId = nodeId != null ? String(utils.formatNodeId(nodeId)) : null;
 
                         await this.inclusionEvent(eventTyp);
+                        await this.removalEvent(eventTyp);
 
                         switch (eventTyp.event) {
                             case 'value updated':
@@ -456,12 +487,14 @@ class zwavews extends core.Adapter {
                             }
 
                             case 'node removed': {
-                                if (this.config.useEventInDesc) {
-                                    await this.helper.updateDevice(formattedNodeId, {desc: 'Node is Deleted'}, false);
-                                } else {
-                                    await this.helper.updateDevice(formattedNodeId, {name: 'Node is Deleted'}, true);
+                                // Controller-Event (kein nodeId) – node: NodeState, reason: RemoveNodeReason
+                                const removedNodeId = eventTyp.node?.nodeId;
+                                // ersetzt: unter derselben Nummer meldet sich gleich das neue Gerät
+                                const replaced = constant.nodeReplacedReasons.includes(eventTyp.reason);
+                                // das Gerät, das der Adapter gerade entfernt, löscht der RemovalController
+                                if (removedNodeId != null && !replaced && !this.removalController?.isTarget(removedNodeId)) {
+                                    await this.markNodeRemoved(removedNodeId);
                                 }
-                                this.log.error(`Delete ${formattedNodeId}`);
                                 break;
                             }
 
@@ -480,6 +513,7 @@ class zwavews extends core.Adapter {
                                 const addedNodeId = eventTyp.node?.nodeId;
                                 if (addedNodeId != null) {
                                     this.log.info(`<zwavews> Node ${utils.formatNodeId(addedNodeId)} added`);
+                                    await this.dropMarkedNode(addedNodeId);
                                 }
                                 break;
                             }
@@ -729,6 +763,62 @@ class zwavews extends core.Adapter {
     }
 
     /**
+     * Ein Knoten hat das Z-Wave-Netz verlassen: seine Objekte bleiben, sind aber als gelöscht und
+     * nicht erreichbar gekennzeichnet. Ohne Geräteobjekt geschieht nichts.
+     *
+     * @param {number} nodeId Knotennummer
+     */
+    async markNodeRemoved(nodeId) {
+        const id = String(utils.formatNodeId(nodeId));
+        const helper = this.helper;
+        if (!helper || !(await this.getObjectAsync(id))) {
+            return;
+        }
+        if (this.config.useEventInDesc) {
+            await helper.updateDevice(id, {desc: constant.removedNodeText}, false);
+        } else {
+            await helper.updateDevice(id, {name: constant.removedNodeText}, true);
+        }
+        await helper.parse(`${id}.status`, 'dead', this.parseOptions);
+        await helper.parse(`${id}.ready`, false, this.parseOptions);
+        this.log.error(`Delete ${id}`);
+    }
+
+    /**
+     * Ein neues Gerät bekommt die Nummer eines Geräts, das das Netz verlassen hat: dessen gekennzeichnete
+     * Objekte löschen, damit das neue ganz neu angelegt wird.
+     *
+     * @param {number} nodeId Knotennummer aus "node added"
+     */
+    async dropMarkedNode(nodeId) {
+        const id = String(utils.formatNodeId(nodeId));
+        const obj = await this.getObjectAsync(id);
+        if (obj && [obj.common.name, obj.common.desc].includes(constant.removedNodeText)) {
+            await this.deleteNode(id);
+        }
+    }
+
+    /**
+     * Löscht alle Objekte eines Knotens und was der Adapter sich zu ihm gemerkt hat: bekommt ein neues Gerät
+     * dieselbe Nummer, wird es ganz neu angelegt.
+     *
+     * @param {string} id Objekt-ID des Knotens, z.B. nodeID_007
+     */
+    async deleteNode(id) {
+        delete this.nodeCache[id];
+        for (const key of Object.keys(this.deviceCache)) {
+            if (key === id || key.startsWith(`${id}.`)) {
+                delete this.deviceCache[key];
+            }
+        }
+        try {
+            await this.delObjectAsync(id, {recursive: true});
+        } catch (e) {
+            this.log.error(`Objects of ${id} not deleted: ${e && e.message ? e.message : String(e)}`);
+        }
+    }
+
+    /**
      * Führt fn in derselben Warteschlange (Mutex) wie messageParse aus, damit es sich nicht
      * mit einer gerade laufenden Nachricht verzahnt. Nie aus messageParse heraus aufrufen
      * (würde auf sich selbst warten).
@@ -917,12 +1007,60 @@ class zwavews extends core.Adapter {
         }, 250);
     }
 
+    /**
+     * Ein Schritt des RemovalControllers (Befehl, Frist), im Mutex von messageParse. Fehler werden nur geloggt.
+     *
+     * @param {() => Promise<void>} fn Der Aufruf des RemovalControllers
+     */
+    async removalRun(fn) {
+        await this.runSerialized(async () => {
+            try {
+                await fn();
+            } catch (e) {
+                this.log.error(`removal error: ${e && e.message ? e.message : String(e)}`);
+            }
+        });
+    }
+
+    /** Die Verbindung zu Z-Wave JS ist weg, oder der Adapter startet bzw. stoppt: ein Entfernen ist damit zu Ende. */
+    async closeRemoval() {
+        const removal = this.removalController;
+        if (removal) {
+            await this.removalRun(() => removal.close());
+        }
+    }
+
+    /**
+     * Gibt ein Event an den RemovalController weiter. Nur aus messageParse aufrufen
+     * (hält den Mutex schon). Fehler werden nur geloggt.
+     *
+     * @param {object} event Das Event (messageObj.event)
+     */
+    async removalEvent(event) {
+        if (!this.removalController) {
+            return;
+        }
+        try {
+            await this.removalController.onEvent(event);
+        } catch (e) {
+            this.log.error(`removal event error: ${e && e.message ? e.message : String(e)}`);
+        }
+    }
+
     async onUnload(callback) {
         try {
             for (const timer of Object.values(this.typeDetectionTimers ?? {})) {
                 clearTimeout(timer);
             }
             this.typeDetectionTimers = {};
+            if (this.removalController) {
+                try {
+                    this.removalController.stopOnUnload();
+                } catch (e) {
+                    this.log.error(e);
+                }
+            }
+
             if (this.inclusionController) {
                 try {
                     // ein selbst geöffnetes Anlernen bei Z-Wave JS beenden, solange die Verbindung noch steht
@@ -952,6 +1090,10 @@ class zwavews extends core.Adapter {
             await this.closeInclusion('adapter stopped');
             if (this.inclusionController) {
                 this.inclusionController.allTimerClear();
+            }
+            await this.closeRemoval();
+            if (this.removalController) {
+                this.removalController.allTimerClear();
             }
 
             this.setStateChanged('info.connection', false, true);
